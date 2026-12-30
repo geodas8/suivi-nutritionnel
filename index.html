@@ -103,6 +103,10 @@ input[type=search]{font-size:16px}
 #pRes.sig .r-ok{display:none}
 #pRes:not(.sig) .r-none{display:none}
 #blockSenior{margin-top:14px}
+.evo{background:#eef3f7;border:1px solid #d3dee7;border-radius:10px;padding:9px 12px;font-size:14px;margin:8px 0;color:var(--ink)}
+.evo-up{background:#e9f6ec;border-color:#b6dcbf;color:#1d5a2e}
+.evo.warn{margin-top:8px}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
 .refs summary{cursor:pointer;color:var(--brand);font-weight:600;margin:6px 0}
 .obtn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;font:inherit;color:var(--ink)}
 .obtn b{display:block;font-size:18px;color:var(--brand)}
@@ -121,6 +125,13 @@ input[type=search]{font-size:16px}
 <!-- ACCUEIL -->
 <section id="s-home" data-screen>
   <div id="storeWarn" class="banner hidden"></div>
+  <div id="updBox" class="banner hidden">Une nouvelle version est prête. <button type="button" class="link" id="updGo">Recharger</button></div>
+  <div id="installBox" class="card hidden">
+    <b>Installer l'outil sur votre téléphone</b>
+    <p class="sub" id="installTxt" style="margin:6px 0 0"></p>
+    <div class="actions"><button type="button" class="btn" id="installLater">Plus tard</button><button type="button" class="btn primary" id="installGo">Installer</button></div>
+  </div>
+  <div id="bkBanner" class="banner hidden">Pensez à faire une copie de sauvegarde de vos fiches : rubrique « Sauvegarde et partage ».</div>
   <div id="homeFam">
     <div id="kids"></div>
   </div>
@@ -143,6 +154,9 @@ input[type=search]{font-size:16px}
   <div class="actions">
     <button type="button" class="btn" id="openBackup">Sauvegarde et partage</button>
   </div>
+  <div class="actions hidden" id="fbActions">
+    <button type="button" class="btn" id="openFeedback">Donner mon avis sur l'outil</button>
+  </div>
 </section>
 
 <!-- FICHE : création -->
@@ -154,8 +168,8 @@ input[type=search]{font-size:16px}
       <input type="text" id="cCode" maxlength="20" autocomplete="off" placeholder="ex. P-0042">
       <button type="button" class="link" id="codeSuggest">Proposer le prochain code</button>
     </div>
-    <label for="cName" id="lblName">Prénom <span class="hint">(facultatif — pas de nom de famille)</span></label>
-    <input type="text" id="cName" maxlength="40" autocomplete="off" placeholder="ex. Kofi">
+    <div id="blockName"><label for="cName" id="lblName">Prénom <span class="hint">(facultatif — pas de nom de famille)</span></label>
+    <input type="text" id="cName" maxlength="40" autocomplete="off" placeholder="ex. Kofi"></div>
     <div id="blockRel">
       <div class="lab" id="lab-crel">Il ou elle est <span class="hint">(facultatif)</span></div>
       <div class="chips" role="group" aria-labelledby="lab-crel" id="relChips"></div>
@@ -210,6 +224,7 @@ input[type=search]{font-size:16px}
   <div id="pChart" class="hidden"></div>
   <div id="pHist" class="hidden"></div>
   <div id="pFollow" class="hidden"></div>
+  <div class="actions"><button type="button" class="btn hidden" id="kEdit">Modifier la fiche</button></div>
   <div class="actions"><button type="button" class="btn hidden" id="kShare">Partager cette fiche</button></div>
   <div class="actions"><button type="button" class="btn danger hidden" id="kDel">Supprimer cette fiche</button></div>
   <div id="kDelAsk" class="card hidden"><b>Supprimer définitivement la fiche et toutes ses mesures ?</b>
@@ -381,6 +396,7 @@ input[type=search]{font-size:16px}
   <p>Enfants et adolescents de 0 à 19 ans : standards de croissance de l'OMS 2006 (0 à 5 ans) et référence OMS 2007 (5 à 19 ans), z-scores par la méthode LMS ; périmètre brachial : seuils 115 et 125 mm. Dénutrition, deux règles HAS : moins de 70 ans (HAS 2019, à partir de 19 ans ici) et 70 ans et plus (HAS et Fédération française de nutrition, 2021) ; dans les deux, un critère phénotypique et un critère étiologique. Excès de poids : classes d'IMC de l'OMS. Grossesse : prise de poids selon l'IOM 2009 (grossesse unique, IMC d'avant la grossesse) et tour de bras (23 cm). Prise de poids rapide et trajectoire de croissance : seuils proposés, non officiels, à valider avec un comité d'experts.</p>
   <p>Niveau de suivi de 0 à 3 : correspondance proposée entre les classifications, à valider avec le programme national. Cet outil oriente, il ne pose pas de diagnostic et ne remplace pas une consultation. Prototype non validé pour l'usage clinique ; les conseils sont à aligner sur le protocole national.</p>
   </details>
+  <p id="footContact" class="hidden"></p>
   <p id="ver"></p>
 </footer>
 </main>
@@ -491,7 +507,7 @@ input[type=search]{font-size:16px}
     else if (bmi != null && bmi >= 25 && bmi < 30) out.notes.push('IMC de 25 à 29,9 : zone de surpoids de l\'OMS. À partir de 70 ans, la HAS ne fixe pas de seuil de surpoids : l\'outil ne le signale pas comme une alerte.');
     else if (bmi != null && bmi >= 22 && status !== 'DENUT_SEVERE' && status !== 'DENUT_MODERATE') out.notes.push('Un IMC normal ou élevé n\'exclut pas une dénutrition.');
     if (status === 'DENUT_MODERATE' && out.moderateByDefault) out.notes.push('Aucun seuil de sévérité atteint : classée modérée par défaut.');
-    if (notAssessed.length && phenoAssessable && !pheno.length) out.notes.push('Critères non évalués faute de données : ' + notAssessed.join(', ') + '.');
+    if (notAssessed.length && phenoAssessable && !pheno.length) out.notes.push('Critères non évalués faute de données : ' + notAssessed.map(function (c) { return ({ BMI: 'IMC', LOSS_1M: 'perte de poids sur 1 mois', LOSS_6M: 'perte de poids sur 6 mois', LOSS_USUAL: 'perte par rapport au poids habituel' })[c] || c; }).join(', ') + '.');
     out.src = SRC;
     out.ok = true;
     return out;
@@ -597,7 +613,7 @@ input[type=search]{font-size:16px}
     if (excess && (status === 'NONE' || status === 'ETIO_ONLY')) out.notes.push('Un IMC élevé n\'exclut pas une dénutrition : regardez aussi la perte de poids.');
     else if (bmi != null && bmi >= 18.5 && !excess && status !== 'DENUT_SEVERE' && status !== 'DENUT_MODERATE') out.notes.push('Un IMC normal n\'exclut pas une dénutrition : regardez aussi la perte de poids.');
     if (status === 'DENUT_MODERATE' && out.moderateByDefault) out.notes.push('Aucun seuil de sévérité atteint : classée modérée par défaut.');
-    if (notAssessed.length && phenoAssessable && !pheno.length) out.notes.push('Critères non évalués faute de données : ' + notAssessed.join(', ') + '.');
+    if (notAssessed.length && phenoAssessable && !pheno.length) out.notes.push('Critères non évalués faute de données : ' + notAssessed.map(function (c) { return ({ BMI: 'IMC', LOSS_1M: 'perte de poids sur 1 mois', LOSS_6M: 'perte de poids sur 6 mois', LOSS_USUAL: 'perte par rapport au poids habituel' })[c] || c; }).join(', ') + '.');
     out.notes.push('Les classes d\'IMC de l\'OMS ne sont pas ajustées selon l\'origine ni la morphologie ; l\'IMC ne s\'interprète pas pendant la grossesse.');
     out.src = SRC;
     out.ok = true;
@@ -1408,7 +1424,7 @@ Engine.setTables({"WFL":{"M":{"h0":45,"step":0.5,"L":-0.3521,"M":[2.441,2.5244,2
 'use strict';
 var E=Engine,MSG=Messages,CM=Common;
 var $=function(id){return document.getElementById(id);};
-var VERSION='v0.7.1 · 30 déc. 2026';
+var VERSION='v0.8 · 30 déc. 2026';
 $('ver').textContent='Version '+VERSION;
 
 /* ---------- utilitaires ---------- */
@@ -1436,7 +1452,7 @@ var RELS=[['self','Moi'],['child','Mon enfant'],['parent','Mon parent'],['other'
 var Store=(function(){
   var KEY='suivi-nutritionnel-v04',OLD='croissance-oms-v02',mem=null,persist=true;
   function freshSync(){return {did:Sync.newDeviceId(),asked:false,on:false,wd:false,at:null,cv:null,sent:{},last:null,err:''};}
-  function fresh(){return {v:4,profile:'family',chosen:false,showAll:false,family:{people:[]},pro:{center:'',user:null,patients:[]},sync:freshSync()};}
+  function fresh(){return {v:4,profile:'family',chosen:false,showAll:false,family:{people:[]},pro:{center:'',user:null,patients:[]},sync:freshSync(),ui:{noInstall:false,lastExport:null}};}
   try{var k='__t'+Date.now();window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);}catch(e){persist=false;}
   function norm(d){
     var f=fresh();if(!d||typeof d!=='object')return f;
@@ -1445,6 +1461,7 @@ var Store=(function(){
     delete d.pro.delays;d.showAll=!!d.showAll;
     var sy=(d.sync&&typeof d.sync==='object')?d.sync:{},fs=freshSync();
     d.sync={did:/^d[0-9a-z]{10}$/.test(sy.did||'')?sy.did:fs.did,asked:!!sy.asked,on:!!sy.on,wd:!!sy.wd,at:sy.at||null,cv:sy.cv||null,sent:(sy.sent&&typeof sy.sent==='object')?sy.sent:{},last:sy.last||null,err:''};
+    var ui=(d.ui&&typeof d.ui==='object')?d.ui:{};d.ui={noInstall:!!ui.noInstall,lastExport:/^\d{4}-\d{2}-\d{2}$/.test(ui.lastExport||'')?ui.lastExport:null};
     d.chosen=d.chosen===true||d.family.people.length>0||d.pro.patients.length>0||!!d.pro.user;
     d.profile=d.profile==='pro'?'pro':'family';d.v=4;return d;
   }
@@ -1474,6 +1491,7 @@ function go(name){SCREENS.forEach(function(s){show('s-'+s,s===name);});window.sc
 function renderHeader(){
   $('tagline').textContent=!data.chosen?'De la naissance au grand âge, grossesse comprise · OMS et HAS · sans réseau':isPro()?((data.pro.center||'Centre non renseigné')+' · '+(U()?U().name+' ('+U().role+')':'identité à renseigner')):'Profil Famille · de la naissance au grand âge, grossesse comprise · sans réseau';
   var sendOn=(typeof syncAvail==='function')&&syncAvail()&&data.sync&&data.sync.on;
+  var ct=window.SUIVI_CONFIG&&window.SUIVI_CONFIG.contact;$('footContact').textContent=ct?('Questions ou suggestions : '+ct):'';show('footContact',!!ct);
   $('footPriv').innerHTML=isPro()?('<b>Les données des patients restent sur cet appareil.</b> '+(sendOn?'Avec votre accord, une copie anonyme (sans nom ni code) est envoyée au projet de recherche : voir « Sauvegarde et partage ». ':'Rien n\'est envoyé sur Internet. ')+'Utilisez un code patient et un simple prénom ou des initiales, et protégez l\'appareil par un verrouillage.'):('<b>Vos données restent sur cet appareil.</b> '+(sendOn?'Avec votre accord, une copie anonyme (sans prénom) est envoyée au projet de recherche : voir « Sauvegarde et partage ». ':'Rien n\'est envoyé sur Internet. ')+'N\'indiquez que le prénom.');
   $('backupTitle').textContent=isPro()?'Sauvegarde et échange de fiches (centre)':'Sauvegarde et partage (famille)';
 }
@@ -1572,7 +1590,7 @@ function personRow(k,pro,extra){
 function bindRows(box){[].forEach.call(box.querySelectorAll('.kid'),function(b){b.onclick=function(){openChild(b.getAttribute('data-id'));};});}
 function renderFamHome(){
   var arr=list(),h='';
-  if(!arr.length)h='<div class="card"><b>Bienvenue.</b><p class="sub" style="margin:6px 0 0">Ajoutez-vous, ou ajoutez un proche (enfant, parent…), de tout âge, pour suivre son état nutritionnel dans le temps. Vous pouvez aussi faire une mesure rapide sans rien enregistrer.</p></div>';
+  if(!arr.length)h='<div class="card"><b>Bienvenue.</b><p class="sub" style="margin:6px 0 8px">Suivez la croissance et le poids de vos proches, et le vôtre, de la naissance au grand âge.</p><ol class="steps"><li><b>Ajoutez une personne</b> : prénom, sexe, date de naissance.</li><li><b>Saisissez le poids et la taille</b> (la date du jour est proposée).</li><li><b>Lisez le résultat</b>, les courbes et l\'historique : l\'outil dit quand en parler à un professionnel.</li></ol><p class="sub" style="margin:8px 0 0">Pour juste essayer, utilisez « Mesure rapide » : rien n\'est enregistré.</p></div>';
   arr.forEach(function(k){h+=personRow(k,false);});
   $('kids').innerHTML=h;bindRows($('kids'));
 }
@@ -1586,7 +1604,7 @@ function renderProHome(){
   $('proStat').innerHTML='<div><b>'+arr.length+'</b><span>patients</span></div><div><b id="nTodo">'+todo.length+'</b><span>événements ouverts</span></div><div><b id="nChk">'+chk.length+'</b><span>à vérifier</span></div>';
   todo.sort(function(a,b){return (b.ev.level||0)-(a.ev.level||0)||(a.ev.opened<b.ev.opened?-1:1);});
   var h='';
-  if(todo.length){h+='<div class="sec">À traiter · événements ouverts</div>';todo.forEach(function(x){h+=personRow(x.k,true,'Événement : '+EVST[x.ev.status]+' · depuis '+Math.max(0,diffDays(x.ev.opened,today()))+' j'+(x.ev.reopened?' · rouvert':''));});}
+  if(todo.length){h+='<div class="sec">À traiter · événements ouverts</div>';todo.forEach(function(x){h+=personRow(x.k,true,'Événement : '+EVST[x.ev.status]+' · '+(diffDays(x.ev.opened,today())<=0?'depuis aujourd\'hui':'depuis '+diffDays(x.ev.opened,today())+' j')+(x.ev.reopened?' · rouvert':''));});}
   $('proTodo').innerHTML=h;
   h='';
   if(chk.length){h+='<div class="sec">Mesures à vérifier</div>';chk.forEach(function(k){h+=personRow(k,true);});}
@@ -1598,7 +1616,7 @@ function renderProList(){
   var q=$('proSearch').value.trim().toLowerCase(),arr=list().slice().sort(function(a,b){return String(a.code||'').localeCompare(String(b.code||''),'fr',{numeric:true});});
   if(q)arr=arr.filter(function(k){return String(k.code||'').toLowerCase().indexOf(q)>=0||String(k.name||'').toLowerCase().indexOf(q)>=0;});
   var h='';
-  if(!arr.length)h='<div class="card"><p class="sub" style="margin:0">'+(q?'Aucun patient ne correspond.':'Aucun patient enregistré. Appuyez sur « Ajouter ».')+'</p></div>';
+  if(!arr.length)h='<div class="card"><p class="sub" style="margin:0">'+(q?'Aucun patient ne correspond.':'Aucun patient enregistré. Appuyez sur « Nouveau patient », donnez un code, le sexe et la date de naissance, puis saisissez la première mesure. Pour essayer sans enregistrer, utilisez « Mesure rapide ».')+'</p></div>';
   arr.forEach(function(k){h+=personRow(k,true);});
   $('proList').innerHTML=h;bindRows($('proList'));
 }
@@ -1607,6 +1625,24 @@ function renderHome(){
   show('homeFam',!isPro());show('homePro',isPro());show('proActions',isPro());
   $('addKid').textContent=isPro()?'＋ Nouveau patient':'＋ Ajouter une personne';
   if(isPro())renderProHome();else renderFamHome();
+  renderInstall();renderBkBanner();
+  var fb=window.SUIVI_CONFIG&&/^https:\/\//.test(window.SUIVI_CONFIG.feedback||'');show('fbActions',!!fb);
+}
+var deferredInstall=null;
+function isStandalone(){try{return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}catch(e){return false;}}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||'');}
+function renderInstall(){
+  var can=/^https?:$/.test(location.protocol)&&!data.ui.noInstall&&!isStandalone()&&(deferredInstall||isIOS());
+  show('installBox',!!can);if(!can)return;
+  $('installTxt').textContent=deferredInstall?'Il s\'ouvrira comme une application, même sans réseau.':'Dans Safari, touchez le bouton Partager, puis « Sur l\'écran d\'accueil ». L\'outil s\'ouvrira comme une application, même sans réseau.';
+  $('installGo').textContent=deferredInstall?'Installer':'Compris';
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;if(window.data)renderInstall();});
+window.addEventListener('appinstalled',function(){deferredInstall=null;if(window.data)renderInstall();});
+function renderBkBanner(){
+  var n=0;list().forEach(function(k){n+=act(k).length;});
+  var le=data.ui.lastExport,old=!le||diffDays(le,today())>30;
+  show('bkBanner',!isPro()&&n>=3&&old&&Store.persistent());
 }
 $('addKid').onclick=function(){openCForm(false);};
 $('quick').onclick=function(){openCForm(true);};
@@ -1623,7 +1659,7 @@ function renderChild(){
   var a=ageNow(k),pro=isPro();
   $('kName').textContent=pro?((k.code?k.code+' · ':'')+(k.name||'Sans nom')):((k.name||'Sans prénom')+(relTxt(k)?' · '+relTxt(k):''));
   $('kSub').textContent=sexTxt(k,a)+(a!=null?' · '+ageTxt(a):'')+' · '+bornTxt(k);
-  show('tmpBanner',cur.tmp);show('kSaveTmp',cur.tmp);show('kDel',!cur.tmp);show('kDelAsk',false);show('kShare',!cur.tmp);
+  show('tmpBanner',cur.tmp);show('kSaveTmp',cur.tmp);show('kDel',!cur.tmp);show('kDelAsk',false);show('kShare',!cur.tmp);show('kEdit',!cur.tmp);
   $('kShare').textContent=pro?'Exporter cette fiche':'Partager cette fiche avec un soignant';
   show('tabFollow',pro&&!cur.tmp);
   if(cur.tab==='follow'&&(!pro||cur.tmp))cur.tab='res';
@@ -1659,6 +1695,33 @@ function signLine(m){
   var s=m.src==='famille'?'Mesure déclarée par la famille':(m.by?'Mesure de '+m.by+(m.role?' ('+m.role+')':''):'');
   return s?' · '+esc(s):'';
 }
+/* ---------- évolution depuis la mesure précédente (enfant, adulte, personne âgée) ---------- */
+function lvlName(r){
+  if(isPro())return r.common.flag?r.common.label:('Niveau '+r.common.level+' · '+r.common.label);
+  if(r.kind==='child')return MSG.levels[r.family.level].title;
+  var T=tbl(r);return T.levels[r.level].title;
+}
+function spanTxt(d){if(d<=0)return 'le même jour';if(d<45)return d+' jour'+(d>1?'s':'');var mo=Math.round(d/30.4);if(mo<24)return mo+' mois';var y=Math.floor(mo/12),rm=mo%12;return y+' an'+(y>1?'s':'')+(rm?' '+rm+' mois':'');}
+function sg1(v,n){return (v>0?'+':(v<0?'−':''))+f1(Math.abs(v),n).replace('-','');}
+function evoHtml(k,ms,m,r){
+  if(!r||r.kind==='preg')return '';
+  var i=ms.indexOf(m);if(i<1)return '';
+  var pm=ms[i-1];if(pm.preg)return '';
+  var pr=assessM(k,pm,true);if(!pr.ok||pr.kind==='preg')return '';
+  var d=diffDays(pm.date,m.date),dw=m.w-pm.w,dig=r.kind==='child'?2:1;
+  var parts=['poids '+sg1(dw,dig)+' kg'];
+  if(m.h!=null&&pm.h!=null&&r.kind==='child'){var dh=m.h-pm.h;parts.push('taille '+sg1(dh,1)+' cm');}
+  if(r.kind!=='child'&&r.bmi!=null&&pr.bmi!=null)parts.push('IMC '+f1(pr.bmi,1)+' → '+f1(r.bmi,1));
+  var verdict='';
+  var a=pr.common,b=r.common;
+  if(a&&b&&!a.flag&&!b.flag&&typeof a.level==='number'&&typeof b.level==='number'){
+    if(b.level<a.level)verdict=' Situation en <b>amélioration</b> : de « '+esc(lvlName(pr))+' » à « '+esc(lvlName(r))+' ».';
+    else if(b.level>a.level)verdict=' Situation en <b>aggravation</b> : de « '+esc(lvlName(pr))+' » à « '+esc(lvlName(r))+' ».'+(isPro()?'':' Parlez-en à un professionnel de santé.');
+    else verdict=(b.level===0)?' La situation reste <b>normale</b>.':' Niveau <b>inchangé</b> : « '+esc(lvlName(r))+' ».';
+  }
+  var cls=verdict.indexOf('aggravation')>=0?'evo warn':(verdict.indexOf('amélioration')>=0?'evo evo-up':'evo');
+  return '<div class="'+cls+'" id="evoBox"><b>Depuis la mesure du '+fmt(pm.date)+'</b> ('+spanTxt(d)+') : '+esc(parts.join(', '))+'.'+verdict+'</div>';
+}
 function renderResult(){
   var k=cur.child,ms=sorted(k),box=$('pRes');box.className=data.showAll?'':'sig';
   if(!ms.length){box.innerHTML='<div class="card"><p style="margin:0">Aucune mesure pour le moment. Appuyez sur « Nouvelle mesure ».</p></div>';return;}
@@ -1668,12 +1731,14 @@ function renderResult(){
   r._h=m.h;
   var html='<div class="sub" style="margin:0 2px 8px">Mesure du '+fmt(m.date)+' · '+esc(r.ageLabel)+' · '+f1(m.w,r.kind==='child'?2:1)+' kg · '+esc(sizeTxt(m))+(m.muac!=null?' · PB '+m.muac+' mm':'')+signLine(m)+'</div>';
   if(isPro())html+='<div class="lvlbar">'+lvlBadge(r.common)+(openEv(k)?'<span class="badge ev">Événement : '+esc(EVST[openEv(k).status])+'</span>':'')+'</div>';
+  html+=evoHtml(k,ms,m,r);
   if(r.kind==='preg')html+=isPro()?pregPro(k,r,m):pregFam(k,r,m);
   else if(r.kind==='child')html+=isPro()?proView(k,r,m):famView(k,r);
   else html+=isPro()?olderPro(k,r,m):olderFam(k,r);
   if((r.kind==='adult'||r.kind==='senior')&&r.status==='PHENO_ONLY'&&!hasCtx(m))html+='<div class="card"><p style="margin:0 0 8px">Pour savoir s\'il y a une dénutrition, précisez la cause possible : alimentation, maladie, poids d\'il y a quelques mois.</p><button type="button" class="btn primary" id="ctxBtn">Préciser la cause</button></div>';
   if(r.warnings&&r.warnings.length)r.warnings.forEach(function(x){html+='<div class="warn">⚠ '+esc(x)+'</div>';});
-  if(r.notes&&r.notes.length)r.notes.forEach(function(x){html+='<div class="note r-ok">'+esc(x)+'</div>';});
+  if(r.notes&&r.notes.length)r.notes.forEach(function(x){if(!isPro()&&x.indexOf('Critères non évalués')===0)return;html+='<div class="note r-ok">'+esc(x)+'</div>';});
+  if(!isPro())html+='<div class="actions"><button type="button" class="btn" id="copyRes">Copier le résultat</button><button type="button" class="btn" id="waRes">Envoyer par WhatsApp</button></div><textarea id="copyBox" class="hidden" readonly rows="6" aria-label="Texte à copier" style="margin-top:8px"></textarea>';
   box.innerHTML=html;
   var nOk=box.querySelectorAll('.r-ok').length;
   if(nOk){
@@ -1683,6 +1748,7 @@ function renderResult(){
     upd();
   }
   var cb=$('ctxBtn');if(cb)cb.onclick=function(){if(isPro()&&!U()){openSettings();return;}openMForm(m);};
+  var wa=$('waRes');if(wa)wa.onclick=function(){var tx=(r.kind==='child'?proText(k,r,m):(r.kind==='preg'?pregText(k,r,m):olderText(k,r,m)))+'\n(Calculé avec l\'outil Suivi nutritionnel, prototype : outil d\'orientation, pas un diagnostic.)';window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener');};
   var cp=$('copyRes');if(cp)cp.onclick=function(){copyText(r.kind==='child'?proText(k,r,m):(r.kind==='preg'?pregText(k,r,m):olderText(k,r,m)),cp);};
 }
 function naView(r){var st=MSG.adult.status.PREGNANT;return '<div class="verdict check" role="status"><h3>'+esc(st.title)+'</h3><p>'+esc(st.body)+'</p></div>';}
@@ -1691,9 +1757,10 @@ function copyText(t,btn){
   var box=function(){var b=$('copyBox');if(!b)return;b.value=t;show('copyBox',true);b.focus();b.select();};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){btn.textContent='Copié ✓';setTimeout(function(){btn.textContent='Copier le résultat';},1800);},box);}else box();}catch(e){box();}
 }
+function bfClean(t,mo){if(mo>=36)t=t.replace(/\s*\(et à allaiter si [^)]*\)/,'');if(mo>=36)t=t.replace(/\s*Continuez l'allaitement jusqu'à 2 ans et au-delà\./,'');return t;}
 function famView(k,r){
   var c=ctx(k,r,null),L=MSG.levels[r.family.level];
-  var html='<div class="verdict '+L.css+'" role="status"><h3>'+esc(L.title)+'</h3><p>'+esc(cap(MSG.fill(L.body,c)))+'</p><div class="nx">'+esc(MSG.next(r.ageMonths,r.family.level))+'</div></div>';
+  var html='<div class="verdict '+L.css+'" role="status"><h3>'+esc(L.title)+'</h3><p>'+esc(bfClean(cap(MSG.fill(L.body,c)),r.ageMonths))+'</p><div class="nx">'+esc(MSG.next(r.ageMonths,r.family.level))+'</div></div>';
   var items=r.family.items.slice().sort(function(a,b){var o={alert:0,check:1,watch:2,ok:3};return o[a.level]-o[b.level];});
   var needThin=false,needHeavy=false,needSmall=false;
   items.forEach(function(it){
@@ -1712,7 +1779,7 @@ function famView(k,r){
   });
   if(r.trend)html+='<div class="line watch">'+esc(trendTxt(k,r))+'</div>';
   var adv='';
-  if(needThin)adv+='<li>'+esc(MSG.advice.thin)+'</li>';
+  if(needThin)adv+='<li>'+esc(bfClean(MSG.advice.thin,r.ageMonths))+'</li>';
   if(needSmall)adv+='<li>'+esc(MSG.advice.small)+'</li>';
   if(needHeavy)adv+='<li>'+esc(MSG.advice.heavy)+'</li>';
   if(r.family.level==='watch'||r.family.level==='check')adv+='<li>'+esc(MSG.advice.seek)+'</li>';
@@ -1814,6 +1881,9 @@ function olderFam(k,r){
   r.etio.forEach(function(x){lines.push({lvl:'watch',t:T.crit[x.code]});});
   if(r.severeBy&&r.severeBy.indexOf('ALB')>=0)lines.push({lvl:'alert',t:T.crit.ALB});
   (r.gain||[]).forEach(function(x){lines.push({lvl:'watch',t:T.fill(T.crit[x.code],eCtx(k,r,x))});});
+  if(r._h!=null&&r._h>=100&&r._h<=230){var hm=r._h/100,h2=hm*hm;
+    if(r.kind==='adult')lines.push({lvl:'ok',t:'Pour une taille de '+f1(r._h,0)+' cm, la zone d\'IMC normale (18,5 à 24,9) correspond à un poids de '+f1(18.5*h2,1)+' à '+f1(24.9*h2,1)+' kg.'});
+    else if(r.kind==='senior')lines.push({lvl:'ok',t:'Pour une taille de '+f1(r._h,0)+' cm, un IMC inférieur à 22 (seuil à partir de 70 ans) correspond à un poids inférieur à '+f1(22*h2,1)+' kg.'});}
   var bc=r.bmiClass||r.excess;
   if(bc&&T.bmiLine&&T.bmiLine[bc]&&(bc==='NORMAL'||r.excess))lines.push({lvl:r.excess?'watch':'ok',t:T.fill(T.bmiLine[bc],c)});
   if(r.info){
@@ -2135,16 +2205,23 @@ function buildChips(id,items,onPick){
   items.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it[1];b.setAttribute('data-v',it[0]);b.setAttribute('aria-pressed','false');b.onclick=function(){onPick(it[0],b);};box.appendChild(b);});
 }
 buildChips('relChips',RELS,function(v,b){cur.rel=(cur.rel===v)?null:v;[].forEach.call($('relChips').children,function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===cur.rel));});});
-function openCForm(quick){
+function openCForm(quick,edit){
   if(isPro()&&!quick&&!U()){openSettings();return;}
   cur.quick=quick;cur.sex=null;cur.rel=null;cur.dobMode='dob';
   $('cformTitle').textContent=quick?'Mesure rapide':(isPro()?'Nouveau patient':'Nouvelle fiche');
   $('cSave').textContent=quick?'Continuer':'Enregistrer';
-  show('blockCode',isPro()&&!quick);show('blockRel',!isPro()&&!quick);
+  show('blockCode',isPro()&&!quick);show('blockRel',!isPro()&&!quick);show('blockName',!quick);
   $('lblName').innerHTML=isPro()?'Prénom ou initiales <span class="hint">(facultatif — pas de nom de famille)</span>':'Prénom <span class="hint">(facultatif — pas de nom de famille)</span>';
   $('cCode').value='';$('cName').value='';$('cDob').value='';$('cDob').max=today();$('cAgeY').value='';$('cAgeM').value='';
   [].forEach.call($('relChips').children,function(x){x.setAttribute('aria-pressed','false');});
   pressed(['cM','cF'],'');show('blockDob',true);show('blockAge',false);show('cErr',false);
+  cur.editKid=edit||null;
+  if(edit){
+    $('cformTitle').textContent='Modifier la fiche';$('cSave').textContent='Enregistrer';
+    $('cCode').value=edit.code||'';$('cName').value=edit.name||'';$('cDob').value=edit.dob||'';
+    cur.sex=edit.sex;pressed(['cM','cF'],edit.sex==='M'?'cM':'cF');
+    cur.rel=edit.relation||null;[].forEach.call($('relChips').children,function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===cur.rel));});
+  }
   go('cform');
 }
 $('codeSuggest').onclick=function(){$('cCode').value=nextCode();};
@@ -2152,7 +2229,12 @@ $('cM').onclick=function(){cur.sex='M';pressed(['cM','cF'],'cM');};
 $('cF').onclick=function(){cur.sex='F';pressed(['cM','cF'],'cF');};
 $('toAge').onclick=function(){cur.dobMode='age';show('blockDob',false);show('blockAge',true);};
 $('toDob').onclick=function(){cur.dobMode='dob';show('blockAge',false);show('blockDob',true);};
-$('cCancel').onclick=function(){go('home');renderHome();};
+$('cCancel').onclick=function(){if(cur.editKid){cur.editKid=null;go('child');renderChild();return;}go('home');renderHome();};
+$('installLater').onclick=function(){data.ui.noInstall=true;commit();renderInstall();};
+$('installGo').onclick=function(){if(deferredInstall){var d=deferredInstall;deferredInstall=null;try{d.prompt();}catch(e){}renderInstall();}else{data.ui.noInstall=true;commit();renderInstall();}};
+$('openFeedback').onclick=function(){var u=window.SUIVI_CONFIG&&window.SUIVI_CONFIG.feedback;if(/^https:\/\//.test(u||''))window.open(u,'_blank','noopener');};
+$('updGo').onclick=function(){location.reload();};
+$('kEdit').onclick=function(){if(isPro()&&!U()){openSettings();return;}openCForm(false,cur.child);};
 $('cSave').onclick=function(){
   var err=[];
   if(!cur.sex)err.push('Choisir le sexe.');
@@ -2160,7 +2242,7 @@ $('cSave').onclick=function(){
   if(isPro()&&!cur.quick){
     code=$('cCode').value.trim();
     if(!code)err.push('Indiquer le code patient.');
-    else if(list().some(function(p){return String(p.code||'').toLowerCase()===code.toLowerCase();}))err.push('Ce code est déjà utilisé dans le centre.');
+    else if(list().some(function(p){return p!==cur.editKid&&String(p.code||'').toLowerCase()===code.toLowerCase();}))err.push('Ce code est déjà utilisé dans le centre.');
   }
   var dob=null,approx=false;
   if(cur.dobMode==='dob'){dob=$('cDob').value;if(!dob)err.push('Indiquer la date de naissance.');else if(dob>today())err.push('La date de naissance est dans le futur.');}
@@ -2171,7 +2253,17 @@ $('cSave').onclick=function(){
     else{dob=isoMinusMonths(today(),Math.round((y||0)*12+(m||0)));approx=true;}
   }
   if(!err.length&&dob){var a=E.ageFromDates(dob,today());if(a.error)err.push(a.error);else if(a.months>1440)err.push('Âge invalide.');}
+  if(!err.length&&cur.editKid){
+    var ek=cur.editKid;
+    if(cur.sex==='M'&&(ek.measures||[]).some(function(m){return m.preg&&!m.void;}))err.push('Cette fiche contient une mesure de grossesse : le sexe ne peut pas être masculin.');
+    if(dob&&(ek.measures||[]).some(function(m){return !m.void&&m.date<dob;}))err.push('La date de naissance est postérieure à une mesure déjà enregistrée.');
+  }
   if(err.length){$('cErr').textContent=err.join(' ');show('cErr',true);return;}
+  if(cur.editKid){
+    var e2=cur.editKid;e2.name=$('cName').value.trim();e2.sex=cur.sex;e2.approx=(dob===e2.dob)?!!e2.approx:approx;e2.dob=dob;
+    if(isPro())e2.code=code;else e2.relation=cur.rel;
+    cur.editKid=null;commit();go('child');renderChild();return;
+  }
   var kid={id:uid(),name:$('cName').value.trim(),sex:cur.sex,dob:dob,approx:approx,measures:[]};
   if(isPro()){kid.code=code;kid.events=[];if(U()){kid.createdBy=U().name;}kid.created=today();}
   else kid.relation=cur.rel;
@@ -2226,7 +2318,7 @@ function updateMBlocks(){
   show('optSenior',kind==='senior'&&den);show('blockPreg',canPreg);show('blockPregData',pr);
   $('lblSarc').textContent=kind==='senior'?'Sarcopénie confirmée (force ET masse musculaire mesurées)':(isPro()?'Perte de masse ou de force musculaire mesurée':'Perte de muscle constatée par un professionnel de santé');
   $('hOpt').textContent=kind==='child'?'':(den?' — facultative':' — pour l\'IMC');
-  var KT=isPro()?{child:'Enfant ou adolescent : normes de croissance de l\'OMS',adult:'Adulte : IMC (OMS)'+(den?' et critères de dénutrition (HAS 2019)':''),senior:'Personne âgée : IMC'+(den?' et critères de dénutrition (HAS 2021)':' (HAS 2021)')}:{child:'Enfant ou adolescent',adult:'Adulte',senior:'Personne âgée'};
+  var KT=isPro()?{child:(mo<120?'Enfant':'Adolescent')+' : normes de croissance de l\'OMS',adult:'Adulte : IMC (OMS)'+(den?' et critères de dénutrition (HAS 2019)':''),senior:'Personne âgée : IMC'+(den?' et critères de dénutrition (HAS 2021)':' (HAS 2021)')}:{child:(mo<120?'Enfant':'Adolescent'),adult:'Adulte',senior:'Personne âgée'};
   $('mKindTxt').textContent=KT[kind]+' · '+ageTxt(mo);
   if(pr)$('mKindTxt').textContent=(isPro()?'Grossesse : prise de poids (IOM 2009) et tour de bras':'Grossesse : prise de poids et tour de bras')+' · '+ageTxt(mo);
   if(kind==='child'&&mo<60)$('posHint').textContent=mo<24?'(moins de 24 mois : couché(e) en principe)':'(24 mois et plus : debout en principe)';
@@ -2346,7 +2438,7 @@ $('synthCopy').onclick=function(){
 /* ---------- sauvegarde, partage et fusion (journal à ajout seul : on réunit, on n'écrase pas) ---------- */
 function exportObj(arr){var o={app:'suivi-nutritionnel',v:4,profile:data.profile,exported:today()};if(isPro())o.center=data.pro.center;o[isPro()?'patients':'people']=arr;return o;}
 $('bBack').onclick=function(){go('home');renderHome();};
-$('bExport').onclick=function(){$('bBox').value=JSON.stringify(exportObj(list()));$('bBox').focus();$('bBox').select();$('bMsg').textContent='Texte exporté ci-dessus : copiez-le et gardez-le en lieu sûr.';};
+$('bExport').onclick=function(){$('bBox').value=JSON.stringify(exportObj(list()));data.ui.lastExport=today();commit();$('bBox').focus();$('bBox').select();$('bMsg').textContent='Texte exporté ci-dessus : copiez-le et gardez-le en lieu sûr.';};
 $('kShare').onclick=function(){
   if(!cur.child)return;
   $('bBox').value=JSON.stringify(exportObj([cur.child]));
@@ -2355,7 +2447,7 @@ $('kShare').onclick=function(){
 };
 $('bCopy').onclick=function(){
   if(!$('bBox').value)$('bExport').onclick();
-  var t=$('bBox').value;
+  var t=$('bBox').value;data.ui.lastExport=today();commit();
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){$('bMsg').textContent='Copié ✓';},function(){$('bBox').select();$('bMsg').textContent='Sélectionné : utilisez « Copier » de votre téléphone.';});else{$('bBox').select();}}catch(e){$('bBox').select();}
 };
 function cleanStr(s,n){return String(s==null?'':s).slice(0,n);}
@@ -2525,7 +2617,7 @@ if(!data.chosen)go('onboard');
 else if(isPro()&&!U())openSettings();
 else{go('home');renderHome();askConsent();}
 syncKick();
-if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){try{var hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl)show('updBox',true);});}catch(e){}}
 window.__app={cur:cur,data:function(){return data;},assessM:assessM,syncRun:syncRun,snap:function(){return Sync.snapshot(list(),assessM,syncEnv());}};
 })();
 </script>

@@ -1,4 +1,4 @@
-SUIVI NUTRITIONNEL · prototype v0.7.1 (30 décembre 2026)
+SUIVI NUTRITIONNEL · prototype v0.8 (30 décembre 2026)
 
 Comment l'ouvrir
 - Mettre les fichiers du dossier racine (index.html, sw.js, manifest.webmanifest, icon.svg, config.js) sur un site web en HTTPS (ex. GitHub Pages), puis « Ajouter à l'écran d'accueil » : l'outil marche ensuite sans réseau.
@@ -62,3 +62,13 @@ NOUVEAUTÉ v0.7.1 — formulaire de mesure adapté au choix de l'utilisateur
 - La question « Pourquoi cette mesure ? » propose « Suivre mon poids et mon IMC » ou « Je m'inquiète d'une perte de poids, d'un manque d'appétit ou d'une maladie ». Seul le second choix affiche les poids antérieurs, l'alimentation, la maladie, la sarcopénie, l'albumine, le mollet, la préhension et le lever de chaise.
 - Si le résultat évoque une perte de poids sans cause indiquée, un bouton « Préciser la cause » rouvre la mesure pour la compléter.
 - Profil Famille : libellés sans jargon ; références et limites repliées en bas de page.
+
+
+NOUVEAUTÉS v0.8 (30 décembre 2026)
+- Évolution depuis la mesure précédente (enfant, adulte, personne âgée) : variation du poids, de la taille ou de l'IMC, et amélioration, aggravation ou niveau inchangé.
+- Modifier une fiche (prénom, code, sexe, date de naissance, lien de parenté), avec contrôles de cohérence.
+- Accueil : guide en 3 étapes, aide à l'installation sur l'écran d'accueil (Android et iPhone), rappel de sauvegarde (profil Famille), signalement d'une nouvelle version.
+- Profil Famille : « Copier le résultat » et « Envoyer par WhatsApp » ; zone de poids normale pour la taille (adulte) et seuil de poids IMC 22 (70 ans et plus).
+- Mesure rapide : plus de champ prénom.
+- Corrections : codes techniques affichés dans le résultat adulte, conseil d'allaitement proposé à des enfants de 3 ans et plus, « depuis 0 j » devenu « depuis aujourd'hui ».
+- config.js : nouvelle clé facultative « feedback » (adresse https d'un formulaire de retour, sans donnée de santé) qui affiche le bouton « Donner mon avis sur l'outil » ; la clé « contact » s'affiche en pied de page.
