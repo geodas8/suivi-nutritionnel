@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b5c8a">
+<meta name="theme-color" content="#114d44">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Suivi nutritionnel · OMS / HAS</title>
 <meta name="claude:search" content="Application de suivi nutritionnel hors ligne, pour tous les âges, avec deux profils séparés. Profil Famille : suivre soi-même, ses enfants et ses parents (poids, taille, périmètre brachial), messages vert-orange-rouge, courbes, partage d'une fiche avec un soignant. Profil Professionnel : registre des patients d'un centre de santé par code, mesures signées (auteur et rôle), niveau de suivi de 0 à 3, événements de suivi (à explorer, explorée, prise en charge, résolue, avec réouverture), liste des mesures à vérifier, suivi de la grossesse, synthèse du centre sans identité. Enfants de 0 à 19 ans selon les normes de l'OMS (z-scores, malnutrition aiguë, retard de croissance, surpoids, obésité), adultes de 19 à 69 ans (IMC de l'OMS, dénutrition selon la HAS 2019, prise de poids) et personnes âgées de 70 ans et plus (dénutrition selon la HAS 2021). Données conservées sur l'appareil.">
 <style>
-:root{--bg:#f3f6f9;--card:#fff;--ink:#14212b;--mut:#5b6b78;--line:#d5dee6;--brand:#0b5c8a;--ok:#1b7f4b;--watch:#c4690f;--alert:#b42318;--check:#5b6b78;--moderate:#d9480f;--severe:#b42318}
+:root{--bg:#f6f5f0;--card:#fff;--ink:#1d2a26;--mut:#5f6a64;--line:#dcd9cf;--brand:#114d44;--ok:#1b7f4b;--watch:#c4690f;--alert:#b42318;--check:#5f6a64;--moderate:#d9480f;--severe:#b42318}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--brand);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
 .hrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;max-width:640px;margin:0 auto}
+header .logo{border-radius:9px;margin-right:10px;flex:0 0 auto}
 header h1{margin:0;font-size:18px;font-weight:650;flex:1 1 auto}
 .mode{flex:none}
 header p{margin:2px auto 0;max-width:640px;font-size:12.5px;opacity:.9}
@@ -30,7 +32,7 @@ label,.lab{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
 .hint{font-weight:400;color:var(--mut);font-size:13px}
 input[type=text],input[type=number],input[type=date],input[type=search]{width:100%;height:48px;font-size:18px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
-input:focus,textarea:focus{outline:3px solid #9cc7e3;border-color:var(--brand)}
+input:focus,textarea:focus{outline:3px solid #9cc3b8;border-color:var(--brand)}
 .seg{display:grid;gap:8px}.seg.two{grid-template-columns:1fr 1fr}.seg.three{grid-template-columns:1fr 1fr 1fr}
 .seg button{min-height:46px;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:4px 8px}
 .seg button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -48,10 +50,10 @@ input:focus,textarea:focus{outline:3px solid #9cc7e3;border-color:var(--brand)}
 .btn.block{display:block;width:100%}
 .actions{display:flex;gap:10px;margin:10px 0 0}.actions .btn{flex:1}
 .hidden{display:none!important}
-.pill{display:inline-block;font-size:11px;font-weight:700;background:#ffffff33;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.pill{display:inline-block;font-size:11px;font-weight:700;background:#c46d28;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .kid{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:16px;color:var(--ink)}
 .kid b{display:block;font-size:17px}.kid span.s{display:block;color:var(--mut);font-size:13px}
-.dot{width:16px;height:16px;border-radius:50%;flex:none;background:#c7d1d9}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;background:#cfd2c8}
 .dot.ok{background:var(--ok)}.dot.watch{background:var(--watch)}.dot.alert{background:var(--alert)}.dot.check{background:var(--check)}.dot.l2{background:var(--moderate)}
 .grow{flex:1;min-width:0}
 .verdict{border-radius:14px;color:#fff;padding:14px 16px;margin-bottom:10px}
@@ -84,7 +86,7 @@ td.zv{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 details.opt{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 details.opt summary{font-weight:650;font-size:14px;cursor:pointer;padding:4px 0}
 footer{font-size:12.5px;color:var(--mut);padding:0 4px}footer p{margin:6px 0}
-.banner{background:#e8f1f8;border:1px solid #b9d6ea;color:#0b3d5c;border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:10px}
+.banner{background:#e6f0ed;border:1px solid #b7d3cb;color:#0b3530;border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:10px}
 /* niveaux de suivi, événements, liste de suivi */
 .badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700;color:#fff;background:var(--check)}
 .badge.l0{background:var(--ok)}.badge.l1{background:var(--watch)}.badge.l2{background:var(--moderate)}.badge.l3{background:var(--alert)}
@@ -103,7 +105,7 @@ input[type=search]{font-size:16px}
 #pRes.sig .r-ok{display:none}
 #pRes:not(.sig) .r-none{display:none}
 #blockSenior{margin-top:14px}
-.evo{background:#eef3f7;border:1px solid #d3dee7;border-radius:10px;padding:9px 12px;font-size:14px;margin:8px 0;color:var(--ink)}
+.evo{background:#eef1ec;border:1px solid #d9ddd4;border-radius:10px;padding:9px 12px;font-size:14px;margin:8px 0;color:var(--ink)}
 .evo-up{background:#e9f6ec;border-color:#b6dcbf;color:#1d5a2e}
 .evo.warn{margin-top:8px}
 .steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
@@ -116,7 +118,7 @@ input[type=search]{font-size:16px}
 <body>
 <header>
   <div class="hrow">
-    <h1>Suivi nutritionnel <span class="pill">PROTOTYPE</span></h1>
+    <img class="logo" src="icon-192.png" alt="" width="34" height="34"><h1>Suivi nutritionnel <span class="pill">PROTOTYPE</span></h1>
   </div>
   <p id="tagline"></p>
 </header>
@@ -1214,6 +1216,7 @@ var Messages = (function () {
   M.advice = {
     thin: 'Donnez des repas plus fréquents et variés (céréale ou tubercule + légumineuses + légumes et fruits, un peu d\'huile, œuf, poisson ou viande si possible). Continuez l\'allaitement jusqu\'à 2 ans et au-delà.',
     heavy: 'Limitez les boissons sucrées et les aliments très gras ou très sucrés, favorisez l\'activité physique. Évitez tout régime restrictif sans avis d\'un professionnel.',
+    heavyInfant: 'Ne mettez pas votre enfant au régime : à cet âge, il a besoin de manger à sa faim pour grandir. Continuez l\'allaitement ; pas de jus, de sodas ni de boissons sucrées ; donnez des portions adaptées sans le forcer à finir l\'assiette ; laissez-le bouger librement. Un agent de santé vous conseillera.',
     small: 'Une croissance en taille ralentie vient souvent d\'une alimentation insuffisante ou de maladies répétées : un agent de santé cherchera la cause avec vous.',
     seek: 'Parlez-en à un agent de santé (centre de santé, séance de pesée ou de vaccination).'
   };
@@ -1222,8 +1225,8 @@ var Messages = (function () {
   M.next = function (months, level) {
     if (level === 'alert') return 'Consultation immédiate, puis suivi fixé par l\'agent de santé.';
     if (level === 'check') return 'Refaites la mesure dès que possible.';
-    if (level === 'watch') return 'Refaites la mesure à chaque visite et reportez-la sur la courbe, avec un agent de santé.';
-    return 'Continuez à mesurer le poids et la taille à chaque visite et à les reporter sur la courbe.';
+    if (level === 'watch') return 'Refaites la mesure à chaque visite et suivez la courbe (onglet « Courbes »), avec un agent de santé.';
+    return 'Continuez à mesurer le poids et la taille à chaque visite et à suivre la courbe (onglet « Courbes »).';
   };
 
   M.fill = function (t, ctx) {
@@ -1245,7 +1248,7 @@ Messages.elder = (function () {
   var E = {};
   E.src = 'source : HAS (France), recommandation « Diagnostic de la dénutrition chez la personne de 70 ans et plus », novembre 2021';
   E.levels = {
-    ok:    { css: 'ok',    title: 'Pas de signe de dénutrition',        body: 'D\'après les critères de la HAS, {nom} ne présente pas de critère de dénutrition aujourd\'hui. Un poids ou un IMC normal n\'exclut pas tout risque : continuez à peser régulièrement.' },
+    ok:    { css: 'ok',    title: 'Pas de signe de dénutrition',        body: 'D\'après les critères de la HAS, {nom} ne présente pas de critère de dénutrition aujourd\'hui. Un poids ou un IMC normal n\'exclut pas tout risque : continuez à suivre le poids régulièrement.' },
     watch: { css: 'watch', title: 'À surveiller',                        body: 'Un ou plusieurs points méritent d\'en parler avec un médecin ou un agent de santé. Ce n\'est pas un diagnostic.' },
     alert: { css: 'alert', title: 'Voir un médecin rapidement',          body: 'Les critères de la HAS indiquent une dénutrition sévère chez {nom}. Consultez un médecin ou un centre de santé sans tarder.' },
     check: { css: 'check', title: 'À vérifier',                          body: 'Les informations saisies sont incomplètes ou paraissent improbables. Complétez ou revérifiez les mesures avant de conclure.' }
@@ -1253,9 +1256,9 @@ Messages.elder = (function () {
   E.status = {
     DENUT_SEVERE:   { title: 'Dénutrition sévère',                 body: 'Il y a à la fois un signe de perte de poids ou de faible poids, et une cause possible (apports réduits, maladie, mauvaise absorption). Un des signes atteint le seuil de sévérité de la HAS. Consultez un médecin sans tarder.' },
     DENUT_MODERATE: { title: 'Dénutrition modérée',                body: 'Il y a à la fois un signe de perte de poids ou de faible poids, et une cause possible (apports réduits, maladie, mauvaise absorption). Parlez-en rapidement à un médecin ou à un agent de santé.' },
-    PHENO_ONLY:     { title: 'Signe de dénutrition, cause non retrouvée', body: 'Il y a un signe de perte de poids ou de faible poids, mais aucune cause n\'a été indiquée. Selon la HAS, il faut les deux pour parler de dénutrition : cherchez la cause (appétit, dents, mastication, maladie, isolement) avec un agent de santé.' },
+    PHENO_ONLY:     { title: 'Signe de dénutrition : cause à préciser', body: 'Il y a un signe de perte de poids ou de faible poids. Selon la Haute Autorité de santé (HAS, France), il faut aussi une cause possible (alimentation réduite, maladie, mauvaise absorption) pour parler de dénutrition, et aucune n\'a été indiquée. Cherchez-la avec un agent de santé (appétit, dents, mastication, maladie, isolement).' },
     ETIO_ONLY:      { title: 'Facteur de risque, poids encore correct', body: 'Il y a une cause possible de dénutrition (apports réduits, maladie ou mauvaise absorption) mais pas encore de perte de poids ni d\'IMC bas. Surveillez le poids de près.' },
-    NONE:           { title: 'Pas de signe de dénutrition',        body: 'Aucun critère de dénutrition de la HAS n\'est retrouvé.' },
+    NONE:           { title: 'Pas de signe de dénutrition',        body: 'Aucun critère de dénutrition de la Haute Autorité de santé (HAS, France) n\'est retrouvé.' },
     INCOMPLETE:     { title: 'Évaluation incomplète',              body: 'Pour évaluer, indiquez au moins la taille (pour l\'IMC) ou un poids antérieur (il y a 1 mois, 6 mois, ou le poids habituel avant la maladie).' },
     EXC_OB1:        { title: 'Obésité (classe 1)', body: 'L\'IMC de {nom} est de {bmi} kg/m² : obésité de classe 1 selon l\'OMS (30 à 34,9). Parlez-en à un médecin ou à un agent de santé. À cet âge, il faut éviter tout régime restrictif sans avis médical, pour préserver les muscles.' },
     EXC_OB2:        { title: 'Obésité (classe 2)', body: 'L\'IMC de {nom} est de {bmi} kg/m² : obésité de classe 2 selon l\'OMS (35 à 39,9). Parlez-en à un médecin ou à un agent de santé. À cet âge, il faut éviter tout régime restrictif sans avis médical, pour préserver les muscles.' },
@@ -1263,6 +1266,8 @@ Messages.elder = (function () {
     EXC_GAIN:       { title: 'Prise de poids rapide', body: 'Le poids de {nom} a augmenté de {v} % sur la période. Une prise de poids rapide mérite d\'être expliquée : gonflement du corps (rétention d\'eau), médicaments, alimentation, maladie du cœur, du rein, du foie ou de la thyroïde. Parlez-en à un médecin ou à un agent de santé.' }
   };
   E.bmiLine = {
+    NORMAL: 'IMC de {bmi} kg/m² : au-dessus de 22, seuil de dénutrition à partir de 70 ans.',
+    OVERWEIGHT: 'IMC de {bmi} kg/m² : zone de surpoids de l\'OMS (25 à 29,9). À partir de 70 ans, ce n\'est pas une alerte ; pas de régime restrictif sans avis médical, pour préserver les muscles.',
     OB1: 'IMC de {bmi} kg/m² : obésité de classe 1 (OMS : 30 à 34,9).',
     OB2: 'IMC de {bmi} kg/m² : obésité de classe 2 (OMS : 35 à 39,9).',
     OB3: 'IMC de {bmi} kg/m² : obésité de classe 3 (OMS : 40 ou plus).'
@@ -1288,15 +1293,15 @@ Messages.elder = (function () {
     GAIN_1M: 'Prise de poids sur 1 mois (≥ 5 %, seuil proposé)', GAIN_6M: 'Prise de poids sur 6 mois (≥ 10 %, seuil proposé)', EXCESS_BMI: 'IMC ≥ 30 (obésité, OMS)'
   };
   E.advice = {
-    eat: 'Proposez des repas plus fréquents et plus riches (ajoutez huile, œuf, lait ou arachide, poisson ou viande si possible), avec des collations entre les repas.',
+    eat: 'Repas plus fréquents et plus riches (ajoutez huile, œuf, lait ou arachide, poisson ou viande si possible), avec des collations entre les repas.',
     causes: 'Cherchez ce qui empêche de manger : mauvaises dents ou prothèse, difficulté à mâcher ou à avaler, perte d\'appétit, tristesse, isolement, maladie.',
-    seek: 'Faites examiner la personne par un médecin ou dans un centre de santé.',
+    seek: 'Consultez un médecin ou rendez-vous dans un centre de santé.',
     heavy: 'Pas de régime restrictif sans avis médical : à cet âge, il faut préserver les muscles. Privilégiez une alimentation équilibrée et une activité physique adaptée.',
     gain: 'Cherchez la cause d\'une prise de poids rapide : gonflement des jambes, du visage ou du ventre, médicaments, alimentation, maladie du cœur, du rein, du foie ou de la thyroïde.'
   };
   E.next = function (status, flagged) {
     if (status === 'INCOMPLETE') return 'Complétez la mesure dès que possible.';
-    if (status === 'NONE' && !flagged) return 'Pesez la personne à chaque consultation, avec la même balance.';
+    if (status === 'NONE' && !flagged) return 'Pesez à chaque consultation, avec la même balance.';
     return 'Refaites la mesure à chaque consultation, avec la même balance, et suivez l\'évolution avec un agent de santé.';
   };
   E.fill = function (t, ctx) {
@@ -1312,7 +1317,7 @@ Messages.adult = (function () {
   var A = {};
   A.src = 'sources : HAS (France), « Diagnostic de la dénutrition de l\'enfant et de l\'adulte », novembre 2019 ; classes d\'IMC de l\'OMS';
   A.levels = {
-    ok:    { css: 'ok',    title: 'Pas de signe de dénutrition ni de surpoids', body: 'D\'après la HAS et l\'OMS, {nom} ne présente pas de critère de dénutrition ni de surpoids aujourd\'hui. Un poids normal n\'exclut pas tout risque : continuez à vous peser régulièrement.' },
+    ok:    { css: 'ok',    title: 'Pas de signe de dénutrition ni de surpoids', body: 'D\'après la HAS et l\'OMS, {nom} ne présente pas de critère de dénutrition ni de surpoids aujourd\'hui. Un poids normal n\'exclut pas tout risque : continuez à suivre le poids régulièrement.' },
     watch: { css: 'watch', title: 'À surveiller',                 body: 'Un ou plusieurs points méritent d\'en parler avec un médecin ou un agent de santé. Ce n\'est pas un diagnostic.' },
     alert: { css: 'alert', title: 'Voir un médecin rapidement',   body: 'Les critères de la HAS indiquent une dénutrition sévère chez {nom}. Consultez un médecin ou un centre de santé sans tarder.' },
     check: { css: 'check', title: 'À vérifier',                   body: 'Les informations saisies sont incomplètes ou paraissent improbables. Complétez ou revérifiez les mesures avant de conclure.' }
@@ -1320,9 +1325,9 @@ Messages.adult = (function () {
   A.status = {
     DENUT_SEVERE:   { title: 'Dénutrition sévère',   body: 'Il y a à la fois un signe de perte de poids ou de faible poids, et une cause possible (alimentation réduite, maladie, mauvaise absorption). Un des signes atteint le seuil de sévérité de la HAS. Consultez un médecin sans tarder.' },
     DENUT_MODERATE: { title: 'Dénutrition modérée',  body: 'Il y a à la fois un signe de perte de poids ou de faible poids, et une cause possible (alimentation réduite, maladie, mauvaise absorption). Parlez-en rapidement à un médecin ou à un agent de santé.' },
-    PHENO_ONLY:     { title: 'Signe de dénutrition, cause non retrouvée', body: 'Il y a un signe de perte de poids ou de faible poids, mais aucune cause n\'a été indiquée. Selon la HAS, il faut les deux pour parler de dénutrition : cherchez la cause (appétit, maladie, difficultés pour se nourrir, soucis du quotidien) avec un agent de santé.' },
+    PHENO_ONLY:     { title: 'Signe de dénutrition : cause à préciser', body: 'Il y a un signe de perte de poids ou de faible poids. Selon la Haute Autorité de santé (HAS, France), il faut aussi une cause possible (alimentation réduite, maladie, mauvaise absorption) pour parler de dénutrition, et aucune n\'a été indiquée. Cherchez-la avec un agent de santé (appétit, maladie, difficultés pour se nourrir, soucis du quotidien).' },
     ETIO_ONLY:      { title: 'Facteur de risque, poids encore correct', body: 'Il y a une cause possible de dénutrition (alimentation réduite, maladie ou mauvaise absorption) mais pas encore de perte de poids ni d\'IMC bas. Surveillez le poids de près.' },
-    NONE:           { title: 'Pas de signe de dénutrition', body: 'Aucun critère de dénutrition de la HAS n\'est retrouvé.' },
+    NONE:           { title: 'Pas de signe de dénutrition', body: 'Aucun critère de dénutrition de la Haute Autorité de santé (HAS, France) n\'est retrouvé.' },
     INCOMPLETE:     { title: 'Évaluation incomplète', body: 'Pour évaluer, indiquez au moins la taille (pour l\'IMC) ou un poids antérieur (il y a 1 mois, 6 mois, ou le poids habituel avant la maladie).' },
     EXC_OVERWEIGHT: { title: 'Surpoids',             body: 'L\'IMC de {nom} est de {bmi} kg/m² : surpoids selon l\'OMS (25 à 29,9). Mieux vaut agir tôt : alimentation équilibrée et activité physique.' },
     EXC_OB1:        { title: 'Obésité (classe 1)',   body: 'L\'IMC de {nom} est de {bmi} kg/m² : obésité de classe 1 selon l\'OMS (30 à 34,9). Parlez-en à un médecin ou à un agent de santé : un suivi est utile.' },
@@ -1364,15 +1369,15 @@ Messages.adult = (function () {
   };
   A.muscleCode = 'MUSCLE';
   A.advice = {
-    eat: 'Proposez des repas plus fréquents et plus riches (ajoutez huile, œuf, lait ou arachide, poisson ou viande si possible), avec des collations entre les repas.',
+    eat: 'Repas plus fréquents et plus riches (ajoutez huile, œuf, lait ou arachide, poisson ou viande si possible), avec des collations entre les repas.',
     causes: 'Cherchez ce qui fait perdre du poids ou empêche de bien manger : manque d\'appétit, maladie, mauvaise digestion, difficultés du quotidien.',
-    heavy: 'Limitez les boissons sucrées et les aliments très gras ou très sucrés, bougez davantage, évitez tout régime restrictif sans avis d\'un professionnel. Un agent de santé peut aussi vérifier la tension artérielle et la glycémie.',
-    seek: 'Faites examiner la personne par un médecin ou dans un centre de santé.',
+    heavy: 'Réduisez les boissons sucrées et les aliments très gras ou très sucrés, et bougez davantage (marche, travaux, sport). Pas de régime très strict sans avis d\'un professionnel. Un agent de santé peut aussi vérifier la tension artérielle et la glycémie.',
+    seek: 'Consultez un médecin ou rendez-vous dans un centre de santé.',
     gain: 'Cherchez la cause d\'une prise de poids rapide : gonflement des jambes, du visage ou du ventre, médicaments, alimentation, grossesse, maladie du cœur, du rein, du foie ou de la thyroïde.'
   };
   A.next = function (status, flagged) {
     if (status === 'INCOMPLETE') return 'Complétez la mesure dès que possible.';
-    if (status === 'NONE' && !flagged) return 'Pesez-vous à chaque consultation, avec la même balance.';
+    if (status === 'NONE' && !flagged) return 'Pesez à chaque consultation, avec la même balance.';
     return 'Refaites la mesure à chaque consultation, avec la même balance, et suivez l\'évolution avec un agent de santé.';
   };
   A.fill = function (t, ctx) {
@@ -1393,14 +1398,14 @@ Messages.preg = (function () {
     check: { css: 'check', title: 'À vérifier', body: 'Les informations saisies sont incomplètes ou paraissent improbables. Complétez ou revérifiez les mesures avant de conclure.' }
   };
   P.status = {
-    OK:         { title: 'Prise de poids dans la fourchette', body: 'À {sa} semaines d\'aménorrhée, la prise de poids de {nom} est de {gain} kg ; la fourchette attendue est de {lo} à {hi} kg. Continuez le suivi à chaque consultation prénatale.' },
-    ABOVE:      { title: 'Prise de poids au-dessus de la fourchette', body: 'À {sa} semaines d\'aménorrhée, la prise de poids de {nom} est de {gain} kg, au-dessus de la fourchette attendue ({lo} à {hi} kg). Parlez-en à la sage-femme ou au médecin : alimentation équilibrée, activité adaptée, contrôle de la tension artérielle.' },
-    BELOW:      { title: 'Prise de poids en dessous de la fourchette', body: 'À {sa} semaines d\'aménorrhée, la prise de poids de {nom} est de {gain} kg, en dessous de la fourchette attendue ({lo} à {hi} kg). Parlez-en à la sage-femme ou au médecin : repas plus fréquents et plus riches, recherche d\'une cause (nausées, maladie, anémie, manque de nourriture).' },
+    OK:         { title: 'Prise de poids dans la fourchette', body: 'À {sa} semaines de grossesse (SA), la prise de poids de {nom} est de {gain} kg ; la fourchette attendue est de {lo} à {hi} kg. Continuez le suivi à chaque consultation prénatale.' },
+    ABOVE:      { title: 'Prise de poids au-dessus de la fourchette', body: 'À {sa} semaines de grossesse (SA), la prise de poids de {nom} est de {gain} kg, au-dessus de la fourchette attendue ({lo} à {hi} kg). Parlez-en à la sage-femme ou au médecin : alimentation équilibrée, activité adaptée, contrôle de la tension artérielle.' },
+    BELOW:      { title: 'Prise de poids en dessous de la fourchette', body: 'À {sa} semaines de grossesse (SA), la prise de poids de {nom} est de {gain} kg, en dessous de la fourchette attendue ({lo} à {hi} kg). Parlez-en à la sage-femme ou au médecin : repas plus fréquents et plus riches, recherche d\'une cause (nausées, maladie, anémie, manque de nourriture).' },
     RAPID:      { title: 'Prise de poids rapide', body: 'Le poids de {nom} a augmenté de {rate} kg par semaine. Une prise de poids brutale, surtout avec un gonflement du visage, des mains ou des jambes, peut annoncer une complication : faites contrôler la tension artérielle et les urines sans tarder.' },
     MUAC:       { title: 'Tour de bras bas', body: 'Le périmètre brachial de {nom} est de {mm} mm, en dessous de 230 mm : risque de dénutrition de la mère et de petit poids de naissance. Parlez-en à la sage-femme ou au médecin : un soutien nutritionnel peut être proposé.' },
     PRE_UNDER:  { title: 'Poids faible avant la grossesse', body: 'L\'IMC de {nom} avant la grossesse était de {pbmi} kg/m² (maigreur, moins de 18,5). Une prise de poids plus importante est attendue (12,5 à 18 kg au total) : suivi nutritionnel rapproché conseillé.' },
     PRE_OBESE:  { title: 'Obésité avant la grossesse', body: 'L\'IMC de {nom} avant la grossesse était de {pbmi} kg/m² (30 ou plus). La prise de poids attendue est limitée (5 à 9 kg au total) : suivi rapproché conseillé (tension artérielle, glycémie).' },
-    INCOMPLETE: { title: 'Évaluation incomplète', body: 'Pour suivre la prise de poids, indiquez le terme (semaines d\'aménorrhée), le poids avant la grossesse et la taille.' }
+    INCOMPLETE: { title: 'Évaluation incomplète', body: 'Pour suivre la prise de poids, indiquez le terme (nombre de semaines de grossesse), le poids avant la grossesse et la taille.' }
   };
   P.cat = { UNDER: 'maigreur (moins de 18,5)', NORMAL: 'normal (18,5 à 24,9)', OVER: 'surpoids (25 à 29,9)', OBESE: 'obésité (30 ou plus)' };
   P.catShort = { UNDER: 'Maigreur', NORMAL: 'Normal', OVER: 'Surpoids', OBESE: 'Obésité' };
@@ -1424,7 +1429,7 @@ Engine.setTables({"WFL":{"M":{"h0":45,"step":0.5,"L":-0.3521,"M":[2.441,2.5244,2
 'use strict';
 var E=Engine,MSG=Messages,CM=Common;
 var $=function(id){return document.getElementById(id);};
-var VERSION='v0.8 · 30 déc. 2026';
+var VERSION='v0.9 · 30 déc. 2026';
 $('ver').textContent='Version '+VERSION;
 
 /* ---------- utilitaires ---------- */
@@ -1504,7 +1509,7 @@ function sexTxt(k,months){var adult=months!=null&&months>=228;return adult?(k.se
 function bornTxt(k){return 'né'+(k.sex==='F'?'e':'')+' le '+(k.approx?'≈ ':'')+fmt(k.dob);}
 function sizeTxt(m){return m.h!=null?f1(m.h,1)+' cm':'taille non renseignée';}
 function tbl(r){return r.kind==='senior'?MSG.elder:MSG.adult;}
-function bmiTxt(r){var b=r.bmiRaw;if(b==null)return r.bmi==null?'':f1(r.bmi,1);var rr=Math.round(b*10)/10,sp=[16,17,18.5,20,22,25,30,35,40],s=f1(b,1);if(sp.indexOf(rr)>=0&&Math.abs(b-rr)>1e-6)s=f1(b,2);return s;}
+function bmiTxt(r){var b=r.bmiRaw;if(b==null)return r.bmi==null?'':f1(r.bmi,1);var rr=Math.round(b*10)/10,sp=(r.kind==='senior'?[20,22,30]:[16,17,18.5,25,30,35,40]),s=f1(b,1);if(sp.indexOf(rr)>=0&&Math.abs(b-rr)>1e-6)s=f1(b,2);return s;}
 
 function priorRef(k,m,minD,maxD,target){
   var best=null,bd=1e9;
@@ -1570,6 +1575,9 @@ function ctx(k,r,item){
   return c;
 }
 function eCtx(k,r,x){return {nom:nameOf(k,'adult'),v:x?x.v:((r.gain&&r.gain.length)?r.gain[0].v:null),bmi:bmiTxt(r)};}
+function bmiCls(r){var b=(r.bmiRaw!=null?r.bmiRaw:r.bmi);if(b==null)return null;
+  if(r.kind==='senior'){if(b<22)return null;return b<25?'NORMAL':(b<30?'OVERWEIGHT':null);}
+  return b<16?'SEV_THIN':(b<17?'MOD_THIN':(b<18.5?'MILD_THIN':(b<25?'NORMAL':(b<30?'OVERWEIGHT':(b<35?'OB1':(b<40?'OB2':'OB3'))))));}
 function stCode(r){return r.status==='NONE'?((r.gain&&r.gain.length)?'EXC_GAIN':(r.excess?'EXC_'+r.excess:r.status)):r.status;}
 function act(k){return (k.measures||[]).filter(function(m){return !m.void;});}
 function sorted(k){return act(k).sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});}
@@ -1760,17 +1768,18 @@ function copyText(t,btn){
 function bfClean(t,mo){if(mo>=36)t=t.replace(/\s*\(et à allaiter si [^)]*\)/,'');if(mo>=36)t=t.replace(/\s*Continuez l'allaitement jusqu'à 2 ans et au-delà\./,'');return t;}
 function famView(k,r){
   var c=ctx(k,r,null),L=MSG.levels[r.family.level];
-  var html='<div class="verdict '+L.css+'" role="status"><h3>'+esc(L.title)+'</h3><p>'+esc(bfClean(cap(MSG.fill(L.body,c)),r.ageMonths))+'</p><div class="nx">'+esc(MSG.next(r.ageMonths,r.family.level))+'</div></div>';
   var items=r.family.items.slice().sort(function(a,b){var o={alert:0,check:1,watch:2,ok:3};return o[a.level]-o[b.level];});
+  var dir=[];
+  items.forEach(function(it){if(it.level==='ok')return;
+    var d=/^(SAM|MAM|SEV_THIN|THIN|SEV_UW|UW)$/.test(it.code)?'poids bas':(/^(OW|OB)$/.test(it.code)?'poids élevé':(/^(SEV_STUNT|STUNT)$/.test(it.code)?'petite taille':''));
+    if(d&&dir.indexOf(d)<0)dir.push(d);});
+  var ttl=L.title+((r.family.level==='watch'&&dir.length)?' : '+dir.join(' et '):'');
+  var html='<div class="verdict '+L.css+'" role="status"><h3>'+esc(ttl)+'</h3><p>'+esc(bfClean(cap(MSG.fill(L.body,c)),r.ageMonths))+'</p><div class="nx">'+esc(MSG.next(r.ageMonths,r.family.level))+'</div></div>';
   var needThin=false,needHeavy=false,needSmall=false;
   items.forEach(function(it){
     var tbl=MSG.ind[it.ind];if(!tbl||!tbl[it.code])return;
-    var cc=ctx(k,r,it),txt=cap(MSG.fill(tbl[it.code],cc));
-    var z='';
-    if(it.ind==='HFA'&&r.hfa)z='z = '+sgn(r.hfa.z);
-    if(it.ind==='WFA'&&r.wfa)z='z = '+sgn(r.wfa.z);
-    if((it.ind==='WFH'||it.ind==='WFL'||it.ind==='BAZ')&&r.z!=null)z='z = '+sgn(r.z);
-    html+='<div class="line '+it.level+(it.level==='ok'?' r-ok':'')+'">'+esc(txt)+(z?'<span class="z">'+z+'</span>':'')+'</div>';
+    var cc=ctx(k,r,it),txt=cap(MSG.fill(tbl[it.code],cc)).replace(/\s*\(source[^)]*\)\s*$/,'');
+    html+='<div class="line '+it.level+(it.level==='ok'?' r-ok':'')+'">'+esc(txt)+'</div>';
     if(it.level!=='ok'){
       if(/^(SAM|MAM|SEV_THIN|THIN|SEV_UW|UW)$/.test(it.code))needThin=true;
       if(/^(OW|OB)$/.test(it.code))needHeavy=true;
@@ -1781,9 +1790,10 @@ function famView(k,r){
   var adv='';
   if(needThin)adv+='<li>'+esc(bfClean(MSG.advice.thin,r.ageMonths))+'</li>';
   if(needSmall)adv+='<li>'+esc(MSG.advice.small)+'</li>';
-  if(needHeavy)adv+='<li>'+esc(MSG.advice.heavy)+'</li>';
+  if(needHeavy)adv+='<li>'+esc(r.ageMonths<24?MSG.advice.heavyInfant:MSG.advice.heavy)+'</li>';
   if(r.family.level==='watch'||r.family.level==='check')adv+='<li>'+esc(MSG.advice.seek)+'</li>';
   if(adv)html+='<div class="card" style="margin-top:10px"><b>Que faire ?</b><ul style="margin:6px 0 0;padding-left:20px">'+adv+'</ul></div>';
+  if(r.indicator==='BAZ')html+='<div class="note">IMC = indice de masse corporelle (le poids divisé par la taille au carré). Chez l\'enfant, on le compare à celui des enfants du même âge et du même sexe.</div>';
   html+='<div class="note">'+esc(srcStr(null,r))+'.</div>';
   if(r.wfaNote)html+='<div class="note r-ok">'+esc(r.wfaNote)+'</div>';
   return html;
@@ -1794,7 +1804,15 @@ function trendTxt(k,r){
 }
 function proView(k,r,m){
   var html='';
-  if(r.acute)html+='<div class="verdict '+({severe:'alert',moderate:'watch',ok:'ok'}[r.acute.level]||'ok')+'"><h3>'+esc(r.acute.label)+'</h3>'+(r.acute.criteria.length?'<p>Critère(s) : '+esc(r.acute.criteria.join(' ; '))+'</p>':'')+'</div>';
+  var hl=null,cl=r.classification,exc=!!(cl&&/^(OW|OB)$/.test(cl.code));
+  if(r.acute){
+    hl={css:({severe:'alert',moderate:'watch',ok:'ok'}[r.acute.level]||'ok'),label:r.acute.label,crit:r.acute.criteria};
+    if(r.acute.level==='ok'&&exc){hl.css='watch';hl.label='Excès de poids : '+cl.label.toLowerCase()+' (pas de malnutrition aiguë)';}
+  }else if(cl){
+    hl={css:exc?'watch':({severe:'alert',moderate:'watch',ok:'ok',watch:'watch'}[cl.level]||'ok'),label:cl.label,crit:[]};
+  }
+  if(hl&&hl.css==='ok'&&r.hfa&&r.hfa.cls&&r.hfa.cls.level!=='ok'){hl.css='watch';hl.label+=' · '+r.hfa.cls.label;}
+  if(hl)html+='<div class="verdict '+hl.css+'"><h3>'+esc(hl.label)+'</h3>'+(hl.crit.length?'<p>Critère(s) : '+esc(hl.crit.join(' ; '))+'</p>':'')+'</div>';
   html+='<div class="card"><table class="z"><thead><tr><th>Indicateur</th><th>z</th><th>Classification (OMS)</th></tr></thead><tbody>';
   var nSig=0;
   var row=function(name,z,cls,extra){if(!(cls&&cls.level==='ok'))nSig++;html+='<tr'+(cls&&cls.level==='ok'?' class="r-ok"':'')+'><td>'+name+(extra?'<div class="sub">'+extra+'</div>':'')+'</td><td class="zv">'+(z==null?'—':sgn(z))+'</td><td>'+(cls?tagHtml(cls):'<span class="sub">non calculable</span>')+'</td></tr>';};
@@ -1840,6 +1858,7 @@ function pregFam(k,r,m){
   if(r.position)lines.push({lvl:r.position==='WITHIN'?'ok':'watch',t:'À '+r.sa+' SA : prise de poids de '+f1(r.gain,1)+' kg ; fourchette attendue '+(r.range.low==null?'jusqu\'à ':f1(r.range.low,1)+' à ')+f1(r.range.high,1)+' kg (à terme, selon l\'IMC d\'avant : '+nf(r.totalRange[0])+' à '+nf(r.totalRange[1])+' kg au total).'});
   if(r.muac!=null)lines.push({lvl:r.muacLow?'watch':'ok',t:'Tour de bras : '+r.muac+' mm'+(r.muacLow?', en dessous de 230 mm.':', 230 mm ou plus.')});
   if(r.rapid)lines.push({lvl:'watch',t:'Prise de poids de '+f1(r.rapid.rate,1)+' kg par semaine depuis la mesure précédente.'});
+  if(r.position==='ABOVE'&&r.range&&r.gain-r.range.high>8)lines.push({lvl:'check',t:'L\'écart est très grand : vérifiez le poids d\'avant la grossesse et le nombre de semaines saisis.'});
   lines.forEach(function(l){html+='<div class="line '+l.lvl+(l.lvl==='ok'?' r-ok':'')+'">'+esc(l.t)+'</div>';});
   html+='<div class="note">'+esc(T.src)+'.</div>';
   return html;
@@ -1877,21 +1896,21 @@ function olderFam(k,r){
   var nx=T.next(r.status,!!(r.excess||(r.gain&&r.gain.length)));
   var html='<div class="verdict '+lv.css+'" role="status"><h3>'+esc(title)+'</h3><p>'+esc(T.fill(body,c))+'</p><div class="nx">'+esc(nx)+'</div></div>';
   var lines=[];
-  r.pheno.forEach(function(x){lines.push({lvl:x.severe?'alert':'watch',t:T.fill(T.crit[x.code],eCtx(k,r,x))});});
+  r.pheno.forEach(function(x){lines.push({lvl:x.severe?'alert':'watch',t:T.fill(T.crit[x.code],eCtx(k,r,x))+(x.severe?' Ce signe atteint le seuil de sévérité de la HAS : voyez un médecin sans attendre.':'')});});
   r.etio.forEach(function(x){lines.push({lvl:'watch',t:T.crit[x.code]});});
   if(r.severeBy&&r.severeBy.indexOf('ALB')>=0)lines.push({lvl:'alert',t:T.crit.ALB});
   (r.gain||[]).forEach(function(x){lines.push({lvl:'watch',t:T.fill(T.crit[x.code],eCtx(k,r,x))});});
   if(r._h!=null&&r._h>=100&&r._h<=230){var hm=r._h/100,h2=hm*hm;
     if(r.kind==='adult')lines.push({lvl:'ok',t:'Pour une taille de '+f1(r._h,0)+' cm, la zone d\'IMC normale (18,5 à 24,9) correspond à un poids de '+f1(18.5*h2,1)+' à '+f1(24.9*h2,1)+' kg.'});
     else if(r.kind==='senior')lines.push({lvl:'ok',t:'Pour une taille de '+f1(r._h,0)+' cm, un IMC inférieur à 22 (seuil à partir de 70 ans) correspond à un poids inférieur à '+f1(22*h2,1)+' kg.'});}
-  var bc=r.bmiClass||r.excess;
-  if(bc&&T.bmiLine&&T.bmiLine[bc]&&(bc==='NORMAL'||r.excess))lines.push({lvl:r.excess?'watch':'ok',t:T.fill(T.bmiLine[bc],c)});
+  var bc=bmiCls(r);
+  if(bc&&T.bmiLine&&T.bmiLine[bc]&&String(stCode(r)).indexOf('EXC_')!==0&&(bc==='NORMAL'||bc==='OVERWEIGHT'||r.excess))lines.push({lvl:(r.excess||bc==='OVERWEIGHT')&&r.kind!=='senior'?'watch':'ok',vis:true,t:T.fill(T.bmiLine[bc],c)});
   if(r.info){
     if(r.info.calfLow)lines.push({lvl:'check',t:'Tour de mollet de '+f1(r.info.calf,1)+' cm : en dessous de 31 cm, ce qui évoque une masse musculaire basse (à confirmer par un professionnel).'});
     if(r.info.gripLow)lines.push({lvl:'check',t:'Force de préhension basse ('+f1(r.info.grip,1)+' kg).'});
     if(r.info.chairSlow)lines.push({lvl:'check',t:'5 levers de chaise en '+f1(r.info.chair,1)+' s : plus de 15 s, ce qui évoque une force musculaire basse.'});
   }
-  lines.forEach(function(l){html+='<div class="line '+l.lvl+(l.lvl==='ok'?' r-ok':'')+'">'+esc(l.t)+'</div>';});
+  lines.forEach(function(l){html+='<div class="line '+l.lvl+((l.lvl==='ok'&&!l.vis)?' r-ok':'')+'">'+esc(l.t)+'</div>';});
   var adv='';
   if(['DENUT_SEVERE','DENUT_MODERATE','PHENO_ONLY','ETIO_ONLY'].indexOf(r.status)>=0){
     adv+='<li>'+esc(T.advice.eat)+'</li><li>'+esc(T.advice.causes)+'</li>'+(r.status!=='ETIO_ONLY'?'<li>'+esc(T.advice.seek)+'</li>':'');
@@ -1900,6 +1919,7 @@ function olderFam(k,r){
   if(r.excess){adv+='<li>'+esc(T.advice.heavy)+'</li>';if(r.excess!=='OVERWEIGHT'&&r.status==='NONE'&&!seekDone){adv+='<li>'+esc(T.advice.seek)+'</li>';seekDone=true;}}
   if(gainOn){adv+='<li>'+esc(T.advice.gain)+'</li>';if(!seekDone&&r.status==='NONE')adv+='<li>'+esc(T.advice.seek)+'</li>';}
   if(adv)html+='<div class="card" style="margin-top:10px"><b>Que faire ?</b><ul style="margin:6px 0 0;padding-left:20px">'+adv+'</ul></div>';
+  if(r.bmi!=null)html+='<div class="note">IMC = indice de masse corporelle : le poids (kg) divisé par la taille (m) au carré. Il donne une idée de la corpulence ; il ne remplace pas l\'avis d\'un soignant.</div>';
   html+='<div class="note">'+esc(T.src)+'.</div>';
   return html;
 }
@@ -1936,7 +1956,7 @@ function olderPro(k,r,m){
         '<table class="z" style="margin-top:12px"><thead><tr><th>Critères étiologiques (≥ 1)</th><th>Valeur</th><th>État</th></tr></thead><tbody>'+rows.et+'</tbody></table>'+
         '<table class="z" style="margin-top:12px"><thead><tr><th>Excès de poids</th><th>Valeur</th><th>État</th></tr></thead><tbody>'+rows.ex+'</tbody></table>';
   if(r.kind==='adult'&&r.bmiClass)html+='<div class="note'+((r.excess||r.bmiClass.indexOf('THIN')>=0)?'':' r-ok')+'">Classe d\'IMC (OMS) : <b>'+esc(T.bmiShort[r.bmiClass])+'</b>'+(r.bmi!=null?' · IMC '+bmiTxt(r)+' kg/m²':'')+'</div>';
-  html+='<div class="note">Diagnostic HAS : critère phénotypique <b>et</b> critère étiologique. '+(r.albumin!=null?'Albuminémie '+f1(r.albumin,1)+' g/L (critère de sévérité uniquement). ':'')+esc(T.src)+'. Prise de poids : seuils proposés (5 % en 1 mois, 10 % en 6 mois), non officiels.</div></div>';
+  html+='<div class="note">Règle HAS : dénutrition = au moins 1 critère phénotypique <b>et</b> au moins 1 critère étiologique. '+(r.albumin!=null?'Albuminémie '+f1(r.albumin,1)+' g/L (critère de sévérité uniquement). ':'')+esc(T.src)+'. Prise de poids : seuils proposés (5 % en 1 mois, 10 % en 6 mois), non officiels.</div></div>';
   html+='<div class="actions"><button type="button" class="btn" id="copyRes">Copier le résultat</button></div><textarea id="copyBox" class="hidden" readonly rows="6" aria-label="Texte à copier" style="margin-top:8px"></textarea>';
   return html;
 }
@@ -2088,10 +2108,10 @@ function chartSvg(k,ms,ind){
   s+='<path d="'+band+'" fill="#1b7f4b" opacity=".10"/>';
   // grille & axes
   var step=(x1-x0)<=24?3:((x1-x0)<=72?12:24);
-  for(var m=x0;m<=x1;m+=step){var xx=X(m);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mT+'" y2="'+(Hh-mB)+'" stroke="#e3e9ee"/><text x="'+xx+'" y="'+(Hh-mB+14)+'" font-size="10.5" text-anchor="middle" fill="#5b6b78">'+((x1-x0)<=24?m+' m':(m/12)+' ans')+'</text>';}
+  for(var m=x0;m<=x1;m+=step){var xx=X(m);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mT+'" y2="'+(Hh-mB)+'" stroke="#e4e2da"/><text x="'+xx+'" y="'+(Hh-mB+14)+'" font-size="10.5" text-anchor="middle" fill="#5f6a64">'+((x1-x0)<=24?m+' m':(m/12)+' ans')+'</text>';}
   var rawStep=(vmax-vmin)/5,pw=Math.pow(10,Math.floor(Math.log(rawStep)/Math.LN10)),fr=rawStep/pw,ns=(fr<=1?1:(fr<=2?2:(fr<=5?5:10)))*pw;
-  for(var tv=Math.ceil(vmin/ns)*ns;tv<=vmax+1e-9;tv+=ns){var yy=Y(tv);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ee"/><text x="'+(mL-5)+'" y="'+(yy+3.5)+'" font-size="10.5" text-anchor="end" fill="#5b6b78">'+Math.round(tv*10)/10+'</text>';}
-  s+='<text x="'+(mL+4)+'" y="'+(mT+11)+'" font-size="10.5" fill="#5b6b78">'+(ind==='WFA'?'kg':(ind==='HFA'?'cm':'kg/m²'))+'</text>';
+  for(var tv=Math.ceil(vmin/ns)*ns;tv<=vmax+1e-9;tv+=ns){var yy=Y(tv);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e4e2da"/><text x="'+(mL-5)+'" y="'+(yy+3.5)+'" font-size="10.5" text-anchor="end" fill="#5f6a64">'+Math.round(tv*10)/10+'</text>';}
+  s+='<text x="'+(mL+4)+'" y="'+(mT+11)+'" font-size="10.5" fill="#5f6a64">'+(ind==='WFA'?'kg':(ind==='HFA'?'cm':'kg/m²'))+'</text>';
   // courbes
   var sty={'-3':['#b42318','1.4'],'-2':['#d9480f','1.4'],'0':['#1b7f4b','2'],'2':['#d9480f','1.4'],'3':['#b42318','1.4']};
   zs.forEach(function(z){var c=cv[z];if(!c.length)return;var st=sty[String(z)];
@@ -2100,10 +2120,10 @@ function chartSvg(k,ms,ind){
     else s+='<path d="'+path(c)+'" fill="none" stroke="'+st[0]+'" stroke-width="'+st[1]+'"/>';
     var lp=c[c.length-1];s+='<text x="'+(X(lp.m)+3)+'" y="'+(Y(lp.v)+3.5)+'" font-size="10" fill="'+st[0]+'">'+(z>0?'+':(z<0?'−':''))+Math.abs(z)+'</text>';});
   // points de l'enfant
-  if(pts.length>1)s+='<path d="'+path(pts)+'" fill="none" stroke="#14212b" stroke-width="1.6"/>';
-  pts.forEach(function(p,i){var last=i===pts.length-1;s+='<circle cx="'+X(p.m).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(last?5.5:3.8)+'" fill="'+(last?'#0b5c8a':'#fff')+'" stroke="#14212b" stroke-width="1.6"/>';});
+  if(pts.length>1)s+='<path d="'+path(pts)+'" fill="none" stroke="#1d2a26" stroke-width="1.6"/>';
+  pts.forEach(function(p,i){var last=i===pts.length-1;s+='<circle cx="'+X(p.m).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(last?5.5:3.8)+'" fill="'+(last?'#114d44':'#fff')+'" stroke="#1d2a26" stroke-width="1.6"/>';});
   s+='</svg>';
-  s+='<div class="legend"><span><i style="background:#1b7f4b"></i>médiane OMS</span><span><i style="background:#d9480f"></i>±2 écarts-types</span><span><i style="background:#b42318"></i>±3 écarts-types</span><span><b style="color:#0b5c8a">●</b> '+esc(k.name||'enfant')+'</span></div>';
+  s+='<div class="legend"><span><i style="background:#1b7f4b"></i>médiane OMS</span><span><i style="background:#d9480f"></i>±2 écarts-types</span><span><i style="background:#b42318"></i>±3 écarts-types</span><span><b style="color:#114d44">●</b> '+esc(k.name||'enfant')+'</span></div>';
   if(!pts.length)s+='<div class="note">Aucune mesure à tracer pour cette courbe ('+(ind==='BAZ'?'IMC-pour-âge : à partir de 5 ans':'poids-pour-âge : jusqu\'à 10 ans')+').</div>';
   else s+='<div class="note">'+esc(srcStrChart(ind,hi))+'.'+(ind==='HFA'?' Un décrochage de 0,7 cm à 24 mois est normal (passage de la taille couchée à debout).':'')+'</div>';
   return s;
@@ -2152,15 +2172,15 @@ function seniorChartSvg(k,ms,ind){
   var s='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Évolution '+(ind==='W'?'du poids':'de l\'IMC')+'">';
   if(ind==='BMI')B.bands.forEach(function(b){var y1=clampY(Y(b[1])),y2=clampY(Y(b[0]));if(y2>y1)s+='<rect x="'+mL+'" y="'+y1+'" width="'+(W-mL-mR)+'" height="'+(y2-y1)+'" fill="'+b[2]+'" opacity="'+b[3]+'"/>';});
   var rawStep=(vmax-vmin)/5,pw=Math.pow(10,Math.floor(Math.log(rawStep)/Math.LN10)),fr=rawStep/pw,ns=(fr<=1?1:(fr<=2?2:(fr<=5?5:10)))*pw;
-  for(var tv=Math.ceil(vmin/ns)*ns;tv<=vmax+1e-9;tv+=ns){var yy=Y(tv);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ee"/><text x="'+(mL-5)+'" y="'+(yy+3.5)+'" font-size="10.5" text-anchor="end" fill="#5b6b78">'+Math.round(tv*10)/10+'</text>';}
-  s+='<text x="'+(mL+4)+'" y="'+(mT+11)+'" font-size="10.5" fill="#5b6b78">'+(ind==='W'?'kg':'kg/m²')+'</text>';
+  for(var tv=Math.ceil(vmin/ns)*ns;tv<=vmax+1e-9;tv+=ns){var yy=Y(tv);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e4e2da"/><text x="'+(mL-5)+'" y="'+(yy+3.5)+'" font-size="10.5" text-anchor="end" fill="#5f6a64">'+Math.round(tv*10)/10+'</text>';}
+  s+='<text x="'+(mL+4)+'" y="'+(mT+11)+'" font-size="10.5" fill="#5f6a64">'+(ind==='W'?'kg':'kg/m²')+'</text>';
   var long=(t1-t0)>300*DAY;
   for(var i=0;i<=3;i++){var tt=t0+(t1-t0)*i/3,d=new Date(tt),lab=('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)+(long?'/'+String(d.getUTCFullYear()).slice(2):''),xx=X(tt);
-    s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mT+'" y2="'+(Hh-mB)+'" stroke="#eef2f5"/><text x="'+xx+'" y="'+(Hh-mB+14)+'" font-size="10.5" text-anchor="'+(i===0?'start':(i===3?'end':'middle'))+'" fill="#5b6b78">'+lab+'</text>';}
+    s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mT+'" y2="'+(Hh-mB)+'" stroke="#eff0ea"/><text x="'+xx+'" y="'+(Hh-mB+14)+'" font-size="10.5" text-anchor="'+(i===0?'start':(i===3?'end':'middle'))+'" fill="#5f6a64">'+lab+'</text>';}
   if(ind==='BMI')B.lines.forEach(function(a){var yy=Y(a[0]);if(yy>=mT&&yy<=Hh-mB)s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+a[1]+'" stroke-width="1.4" stroke-dasharray="5 3"/><text x="'+(W-mR-2)+'" y="'+(yy-3)+'" font-size="10" text-anchor="end" fill="'+a[1]+'">'+a[2]+'</text>';});
   var path=pts.map(function(p,i){return (i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1);}).join(' ');
-  if(pts.length>1)s+='<path d="'+path+'" fill="none" stroke="#14212b" stroke-width="1.6"/>';
-  pts.forEach(function(p,i){var last=i===pts.length-1;s+='<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(last?5.5:3.8)+'" fill="'+(last?'#0b5c8a':'#fff')+'" stroke="#14212b" stroke-width="1.6"/>';});
+  if(pts.length>1)s+='<path d="'+path+'" fill="none" stroke="#1d2a26" stroke-width="1.6"/>';
+  pts.forEach(function(p,i){var last=i===pts.length-1;s+='<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(last?5.5:3.8)+'" fill="'+(last?'#114d44':'#fff')+'" stroke="#1d2a26" stroke-width="1.6"/>';});
   s+='</svg>';
   s+=ind==='BMI'?'<div class="legend">'+B.leg+'</div><div class="note">'+esc(B.note)+'</div>'
             :'<div class="note">Une perte de poids de 5 % en 1 mois ou de 10 % en 6 mois est un signe de dénutrition (HAS).</div>';
@@ -2186,14 +2206,14 @@ function pregChartSvg(k,ms){
   var lowP=[],highP=[];for(var sa=0;sa<=42;sa++){lowP.push(X(sa).toFixed(1)+','+Y(lowAt(sa)).toFixed(1));highP.push(X(sa).toFixed(1)+','+Y(highAt(sa)).toFixed(1));}
   s+='<polygon points="'+lowP.concat(highP.reverse()).join(' ')+'" fill="#1b7f4a" opacity=".16"/>';
   var step=vmax-vmin>30?5:2;
-  for(var tv=Math.ceil(vmin/step)*step;tv<=vmax;tv+=step){var yy=Y(tv);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9ee"/><text x="'+(mL-5)+'" y="'+(yy+3.5)+'" font-size="10.5" text-anchor="end" fill="#5b6b78">'+tv+'</text>';}
-  s+='<text x="'+(mL+4)+'" y="'+(mT+11)+'" font-size="10.5" fill="#5b6b78">kg gagnés</text>';
-  [0,13,27,40].forEach(function(t){var xx=X(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mT+'" y2="'+(Hh-mB)+'" stroke="#eef2f5"'+(t===13||t===27?' stroke-dasharray="3 3"':'')+'/><text x="'+xx+'" y="'+(Hh-mB+14)+'" font-size="10.5" text-anchor="middle" fill="#5b6b78">'+t+'</text>';});
-  s+='<text x="'+((mL+W-mR)/2)+'" y="'+(Hh-4)+'" font-size="10.5" text-anchor="middle" fill="#5b6b78">semaines d\'aménorrhée</text>';
-  var y0=Y(0);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+y0+'" y2="'+y0+'" stroke="#9aa8b4"/>';
+  for(var tv=Math.ceil(vmin/step)*step;tv<=vmax;tv+=step){var yy=Y(tv);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e4e2da"/><text x="'+(mL-5)+'" y="'+(yy+3.5)+'" font-size="10.5" text-anchor="end" fill="#5f6a64">'+tv+'</text>';}
+  s+='<text x="'+(mL+4)+'" y="'+(mT+11)+'" font-size="10.5" fill="#5f6a64">kg gagnés</text>';
+  [0,13,27,40].forEach(function(t){var xx=X(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mT+'" y2="'+(Hh-mB)+'" stroke="#eff0ea"'+(t===13||t===27?' stroke-dasharray="3 3"':'')+'/><text x="'+xx+'" y="'+(Hh-mB+14)+'" font-size="10.5" text-anchor="middle" fill="#5f6a64">'+t+'</text>';});
+  s+='<text x="'+((mL+W-mR)/2)+'" y="'+(Hh-4)+'" font-size="10.5" text-anchor="middle" fill="#5f6a64">semaines d\'aménorrhée</text>';
+  var y0=Y(0);s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+y0+'" y2="'+y0+'" stroke="#a5aaa0"/>';
   pts.sort(function(a,b){return a.sa-b.sa;});
-  if(pts.length>1)s+='<path d="'+pts.map(function(p,i){return (i?'L':'M')+X(p.sa).toFixed(1)+' '+Y(p.g).toFixed(1);}).join(' ')+'" fill="none" stroke="#14212b" stroke-width="1.6"/>';
-  pts.forEach(function(p,i){var lt=i===pts.length-1;s+='<circle cx="'+X(p.sa).toFixed(1)+'" cy="'+Y(p.g).toFixed(1)+'" r="'+(lt?5.5:3.8)+'" fill="'+(lt?'#0b5c8a':'#fff')+'" stroke="#14212b" stroke-width="1.6"/>';});
+  if(pts.length>1)s+='<path d="'+pts.map(function(p,i){return (i?'L':'M')+X(p.sa).toFixed(1)+' '+Y(p.g).toFixed(1);}).join(' ')+'" fill="none" stroke="#1d2a26" stroke-width="1.6"/>';
+  pts.forEach(function(p,i){var lt=i===pts.length-1;s+='<circle cx="'+X(p.sa).toFixed(1)+'" cy="'+Y(p.g).toFixed(1)+'" r="'+(lt?5.5:3.8)+'" fill="'+(lt?'#114d44':'#fff')+'" stroke="#1d2a26" stroke-width="1.6"/>';});
   s+='</svg><div class="legend"><span><i style="background:#1b7f4a"></i>Fourchette attendue (IOM 2009, IMC d\'avant : '+esc(MSG.preg.catShort[rl.preCat].toLowerCase())+')</span></div><div class="note">Courbe schématique dérivée des recommandations de l\'IOM (grossesse unique). Un point hors de la zone verte est à discuter avec la sage-femme ou le médecin.</div>';
   return s;
 }
