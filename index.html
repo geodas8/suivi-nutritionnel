@@ -102,6 +102,8 @@ input[type=search]{font-size:16px}
 .sigbar .link{white-space:nowrap}
 #pRes.sig .r-ok{display:none}
 #pRes:not(.sig) .r-none{display:none}
+#blockSenior{margin-top:14px}
+.refs summary{cursor:pointer;color:var(--brand);font-weight:600;margin:6px 0}
 .obtn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;font:inherit;color:var(--ink)}
 .obtn b{display:block;font-size:18px;color:var(--brand)}
 .obtn span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
@@ -238,13 +240,20 @@ input[type=search]{font-size:16px}
 <!-- MESURE -->
 <section id="s-mform" data-screen class="hidden">
   <div class="card">
-    <h2 class="t">Nouvelle mesure <span class="sub" id="mFor"></span></h2>
+    <h2 class="t"><span id="mTitle">Nouvelle mesure</span> <span class="sub" id="mFor"></span></h2>
     <div class="sub" id="mKindTxt" style="margin:-4px 0 6px"></div>
     <label for="mDate">Date de la mesure</label>
     <input type="date" id="mDate">
     <div class="row2">
       <div><label for="mW">Poids <span class="hint">(kg)</span></label><input type="text" id="mW" inputmode="decimal" autocomplete="off" placeholder="ex. 12,4"></div>
       <div><label for="mH">Taille <span class="hint">(cm)</span><span class="hint" id="hOpt"></span></label><input type="text" id="mH" inputmode="decimal" autocomplete="off" placeholder="ex. 91,5"></div>
+    </div>
+    <div id="blockMotif" class="hidden">
+      <div class="lab" id="lab-motif">Pourquoi cette mesure ?</div>
+      <div class="seg two" role="group" aria-labelledby="lab-motif">
+        <button type="button" id="motS" aria-pressed="true">Suivre mon poids et mon IMC</button>
+        <button type="button" id="motD" aria-pressed="false">Je m'inquiète d'une perte de poids, d'un manque d'appétit ou d'une maladie</button>
+      </div>
     </div>
     <div id="blockPreg" class="hidden"><label class="chk"><input type="checkbox" id="mPreg"> Enceinte (suivi de la grossesse)</label></div>
     <div id="blockPregData" class="hidden">
@@ -367,8 +376,11 @@ input[type=search]{font-size:16px}
 
 <footer>
   <p id="footPriv"></p>
+  <p>Cet outil oriente, il ne pose pas de diagnostic et ne remplace pas une consultation. Prototype en test, non validé pour l'usage clinique.</p>
+  <details class="refs"><summary>Références et limites</summary>
   <p>Enfants et adolescents de 0 à 19 ans : standards de croissance de l'OMS 2006 (0 à 5 ans) et référence OMS 2007 (5 à 19 ans), z-scores par la méthode LMS ; périmètre brachial : seuils 115 et 125 mm. Dénutrition, deux règles HAS : moins de 70 ans (HAS 2019, à partir de 19 ans ici) et 70 ans et plus (HAS et Fédération française de nutrition, 2021) ; dans les deux, un critère phénotypique et un critère étiologique. Excès de poids : classes d'IMC de l'OMS. Grossesse : prise de poids selon l'IOM 2009 (grossesse unique, IMC d'avant la grossesse) et tour de bras (23 cm). Prise de poids rapide et trajectoire de croissance : seuils proposés, non officiels, à valider avec un comité d'experts.</p>
   <p>Niveau de suivi de 0 à 3 : correspondance proposée entre les classifications, à valider avec le programme national. Cet outil oriente, il ne pose pas de diagnostic et ne remplace pas une consultation. Prototype non validé pour l'usage clinique ; les conseils sont à aligner sur le protocole national.</p>
+  </details>
   <p id="ver"></p>
 </footer>
 </main>
@@ -1396,7 +1408,7 @@ Engine.setTables({"WFL":{"M":{"h0":45,"step":0.5,"L":-0.3521,"M":[2.441,2.5244,2
 'use strict';
 var E=Engine,MSG=Messages,CM=Common;
 var $=function(id){return document.getElementById(id);};
-var VERSION='v0.7 · 30 déc. 2026';
+var VERSION='v0.7.1 · 30 déc. 2026';
 $('ver').textContent='Version '+VERSION;
 
 /* ---------- utilitaires ---------- */
@@ -1460,7 +1472,7 @@ var cur={intake:'unknown',child:null,tmp:false,quick:false,tab:'res',mIdx:-1,ind
 var SCREENS=['onboard','consent','home','cform','child','mform','backup','settings','synth'];
 function go(name){SCREENS.forEach(function(s){show('s-'+s,s===name);});window.scrollTo(0,0);}
 function renderHeader(){
-  $('tagline').textContent=!data.chosen?'De la naissance au grand âge, grossesse comprise · OMS et HAS · sans réseau':isPro()?((data.pro.center||'Centre non renseigné')+' · '+(U()?U().name+' ('+U().role+')':'identité à renseigner')):'Profil Famille · de la naissance au grand âge, grossesse comprise · OMS et HAS · sans réseau';
+  $('tagline').textContent=!data.chosen?'De la naissance au grand âge, grossesse comprise · OMS et HAS · sans réseau':isPro()?((data.pro.center||'Centre non renseigné')+' · '+(U()?U().name+' ('+U().role+')':'identité à renseigner')):'Profil Famille · de la naissance au grand âge, grossesse comprise · sans réseau';
   var sendOn=(typeof syncAvail==='function')&&syncAvail()&&data.sync&&data.sync.on;
   $('footPriv').innerHTML=isPro()?('<b>Les données des patients restent sur cet appareil.</b> '+(sendOn?'Avec votre accord, une copie anonyme (sans nom ni code) est envoyée au projet de recherche : voir « Sauvegarde et partage ». ':'Rien n\'est envoyé sur Internet. ')+'Utilisez un code patient et un simple prénom ou des initiales, et protégez l\'appareil par un verrouillage.'):('<b>Vos données restent sur cet appareil.</b> '+(sendOn?'Avec votre accord, une copie anonyme (sans prénom) est envoyée au projet de recherche : voir « Sauvegarde et partage ». ':'Rien n\'est envoyé sur Internet. ')+'N\'indiquez que le prénom.');
   $('backupTitle').textContent=isPro()?'Sauvegarde et échange de fiches (centre)':'Sauvegarde et partage (famille)';
@@ -1659,6 +1671,7 @@ function renderResult(){
   if(r.kind==='preg')html+=isPro()?pregPro(k,r,m):pregFam(k,r,m);
   else if(r.kind==='child')html+=isPro()?proView(k,r,m):famView(k,r);
   else html+=isPro()?olderPro(k,r,m):olderFam(k,r);
+  if((r.kind==='adult'||r.kind==='senior')&&r.status==='PHENO_ONLY'&&!hasCtx(m))html+='<div class="card"><p style="margin:0 0 8px">Pour savoir s\'il y a une dénutrition, précisez la cause possible : alimentation, maladie, poids d\'il y a quelques mois.</p><button type="button" class="btn primary" id="ctxBtn">Préciser la cause</button></div>';
   if(r.warnings&&r.warnings.length)r.warnings.forEach(function(x){html+='<div class="warn">⚠ '+esc(x)+'</div>';});
   if(r.notes&&r.notes.length)r.notes.forEach(function(x){html+='<div class="note r-ok">'+esc(x)+'</div>';});
   box.innerHTML=html;
@@ -1669,6 +1682,7 @@ function renderResult(){
     $('sigTgl').onclick=function(){data.showAll=!data.showAll;commit();box.classList.toggle('sig',!data.showAll);upd();};
     upd();
   }
+  var cb=$('ctxBtn');if(cb)cb.onclick=function(){if(isPro()&&!U()){openSettings();return;}openMForm(m);};
   var cp=$('copyRes');if(cp)cp.onclick=function(){copyText(r.kind==='child'?proText(k,r,m):(r.kind==='preg'?pregText(k,r,m):olderText(k,r,m)),cp);};
 }
 function naView(r){var st=MSG.adult.status.PREGNANT;return '<div class="verdict check" role="status"><h3>'+esc(st.title)+'</h3><p>'+esc(st.body)+'</p></div>';}
@@ -2168,15 +2182,34 @@ $('cSave').onclick=function(){
 /* ---------- formulaire de mesure : les rubriques dépendent de l'âge à la date de la mesure ---------- */
 var INTAKES={iN:'normal',i50:'low50',iLow:'low',iUnk:'unknown'};
 Object.keys(INTAKES).forEach(function(id){$(id).onclick=function(){cur.intake=INTAKES[id];pressed(Object.keys(INTAKES),id);};});
-function openMForm(){
-  var k=cur.child;cur.pos=null;cur.intake='unknown';
+function hasCtx(m){return !!(m&&(m.w1!=null||m.w6!=null||m.wu!=null||(m.intake&&m.intake!=='unknown')||m.mal||m.agg||m.sarco||m.alb!=null||m.calf!=null||m.grip!=null||m.chair!=null));}
+function setMotif(v){cur.motif=v;pressed(['motS','motD'],v==='denut'?'motD':'motS');}
+$('motS').onclick=function(){setMotif('simple');updateMBlocks();};
+$('motD').onclick=function(){setMotif('denut');updateMBlocks();};
+function fv(x){return x==null?'':String(x).replace('.',',');}
+function openMForm(edit){
+  var k=cur.child;cur.pos=null;cur.intake='unknown';cur.edit=edit||null;
   $('mFor').textContent=(k.code?'· '+k.code:(k.name?'· '+k.name:''));
   $('mDate').value=today();$('mDate').max=today();$('mDate').min=k.dob;
   ['mW','mH','mMuac','mW1','mW6','mWU','mCalf','mGrip','mChair','mAlb','mSA','mW0','mMuacP'].forEach(function(i){$(i).value='';});
   ['mOed','mMal','mAgg','mSarc','mPreg'].forEach(function(i){$(i).checked=false;});
   pressed(Object.keys(INTAKES),'iUnk');
-  var lp=null;sorted(k).forEach(function(x){if(x.preg)lp=x;});
+  var lp=null,lastH=null,lastCtx=false,prev=sorted(k);
+  prev.forEach(function(x){if(x.preg)lp=x;if(x.h!=null&&!x.preg)lastH=x.h;});
+  if(prev.length)lastCtx=hasCtx(prev[prev.length-1]);
   if(lp&&lp.w0!=null&&lp.sa!=null){var dd=diffDays(lp.date,today()),sa=lp.sa+Math.floor(dd/7);if(dd>=0&&sa<=45){$('mPreg').checked=true;$('mSA').value=sa;$('mW0').value=String(lp.w0).replace('.',',');}}
+  /* motif : « simple » par défaut ; repris de la mesure précédente si elle contenait des informations de dénutrition */
+  setMotif(lastCtx?'denut':'simple');
+  var kd0=kindOfMonths(monthsAt(k,today())||0);
+  if(kd0!=='child'&&lastH!=null)$('mH').value=fv(lastH);
+  if(edit){
+    $('mDate').value=edit.date;$('mW').value=fv(edit.w);$('mH').value=fv(edit.h);
+    $('mW1').value=fv(edit.w1);$('mW6').value=fv(edit.w6);$('mWU').value=fv(edit.wu);$('mCalf').value=fv(edit.calf);$('mGrip').value=fv(edit.grip);$('mChair').value=fv(edit.chair);$('mAlb').value=fv(edit.alb);
+    $('mMal').checked=!!edit.mal;$('mAgg').checked=!!edit.agg;$('mSarc').checked=!!edit.sarco;
+    cur.intake=edit.intake||'unknown';pressed(Object.keys(INTAKES),({normal:'iN',low50:'i50',low:'iLow',unknown:'iUnk'})[cur.intake]||'iUnk');
+    setMotif('denut');
+  }
+  $('mTitle').textContent=edit?'Compléter la mesure':'Nouvelle mesure';
   pressed(['posLying','posStanding'],'');show('mErr',false);updateMBlocks();go('mform');
 }
 function updateMBlocks(){
@@ -2185,12 +2218,17 @@ function updateMBlocks(){
   var kind=kindOfMonths(mo);
   var canPreg=k.sex==='F'&&mo>=120&&mo<=660;if(!canPreg)$('mPreg').checked=false;
   var pr=canPreg&&$('mPreg').checked;
-  show('blockSenior',kind!=='child'&&!pr);show('blockU5',kind==='child'&&mo<60&&!pr);show('blockPos',kind==='child'&&mo<60&&!pr);
-  show('optSenior',kind==='senior');show('blockPreg',canPreg);show('blockPregData',pr);
-  $('lblSarc').textContent=kind==='senior'?'Sarcopénie confirmée (force ET masse musculaire mesurées)':'Perte de masse ou de force musculaire mesurée';
-  $('hOpt').textContent=kind==='child'?'':' — facultative (sert à calculer l\'IMC)';
-  $('mKindTxt').textContent=({child:'Enfant ou adolescent : normes de croissance de l\'OMS',adult:'Adulte : IMC (OMS) et critères de dénutrition (HAS 2019)',senior:'Personne âgée : critères de dénutrition (HAS 2021)'})[kind]+' · '+ageTxt(mo);
-  if(pr)$('mKindTxt').textContent='Grossesse : prise de poids (IOM 2009) et tour de bras · '+ageTxt(mo);
+  var den=kind!=='child'&&!pr&&cur.motif==='denut';
+  show('blockMotif',kind!=='child'&&!pr);
+  $('motS').textContent=isPro()?'Suivi du poids et de l\'IMC':'Suivre mon poids et mon IMC';
+  $('motD').textContent=isPro()?'Recherche d\'une dénutrition (perte de poids, appétit, maladie)':'Je m\'inquiète d\'une perte de poids, d\'un manque d\'appétit ou d\'une maladie';
+  show('blockSenior',den);show('blockU5',kind==='child'&&mo<60&&!pr);show('blockPos',kind==='child'&&mo<60&&!pr);
+  show('optSenior',kind==='senior'&&den);show('blockPreg',canPreg);show('blockPregData',pr);
+  $('lblSarc').textContent=kind==='senior'?'Sarcopénie confirmée (force ET masse musculaire mesurées)':(isPro()?'Perte de masse ou de force musculaire mesurée':'Perte de muscle constatée par un professionnel de santé');
+  $('hOpt').textContent=kind==='child'?'':(den?' — facultative':' — pour l\'IMC');
+  var KT=isPro()?{child:'Enfant ou adolescent : normes de croissance de l\'OMS',adult:'Adulte : IMC (OMS)'+(den?' et critères de dénutrition (HAS 2019)':''),senior:'Personne âgée : IMC'+(den?' et critères de dénutrition (HAS 2021)':' (HAS 2021)')}:{child:'Enfant ou adolescent',adult:'Adulte',senior:'Personne âgée'};
+  $('mKindTxt').textContent=KT[kind]+' · '+ageTxt(mo);
+  if(pr)$('mKindTxt').textContent=(isPro()?'Grossesse : prise de poids (IOM 2009) et tour de bras':'Grossesse : prise de poids et tour de bras')+' · '+ageTxt(mo);
   if(kind==='child'&&mo<60)$('posHint').textContent=mo<24?'(moins de 24 mois : couché(e) en principe)':'(24 mois et plus : debout en principe)';
 }
 $('mPreg').addEventListener('change',updateMBlocks);$('mDate').addEventListener('change',updateMBlocks);$('mDate').addEventListener('input',updateMBlocks);
@@ -2224,16 +2262,25 @@ $('mSave').onclick=function(){
       m.h=h;m.pos=($('blockPos').classList.contains('hidden')?null:cur.pos);m.muac=(u5&&mu!=null&&!isNaN(mu))?mu:null;m.oed=u5&&$('mOed').checked;
     }else{
       if(h!==null&&!(h>0))errs.push('Taille invalide.');
+      var simple=cur.motif!=='denut';
+      if(simple&&(h===null||!(h>0)))errs.push('Indiquer la taille (cm) : elle sert à calculer l\'IMC.');
       var F={mW1:'Poids il y a 1 mois',mW6:'Poids il y a 6 mois',mWU:'Poids habituel',mCalf:'Tour de mollet',mGrip:'Force de préhension',mChair:'Temps de lever de chaise',mAlb:'Albuminémie'},V={};
       Object.keys(F).forEach(function(id){var v=num(id);if(v!==null&&!(v>0))errs.push(F[id]+' : valeur invalide.');V[id]=v;});
-      m.h=h;m.w1=V.mW1;m.w6=V.mW6;m.wu=V.mWU;m.intake=cur.intake;m.mal=$('mMal').checked;m.agg=$('mAgg').checked;m.sarco=$('mSarc').checked;m.alb=V.mAlb;
-      if(kind==='senior'){m.calf=V.mCalf;m.grip=V.mGrip;m.chair=V.mChair;}
+      m.h=h;
+      if(simple){m.w1=null;m.w6=null;m.wu=null;m.intake='unknown';m.mal=false;m.agg=false;m.sarco=false;m.alb=null;}
+      else{m.w1=V.mW1;m.w6=V.mW6;m.wu=V.mWU;m.intake=cur.intake;m.mal=$('mMal').checked;m.agg=$('mAgg').checked;m.sarco=$('mSarc').checked;m.alb=V.mAlb;
+        if(kind==='senior'){m.calf=V.mCalf;m.grip=V.mGrip;m.chair=V.mChair;}}
     }
     if(isPro()){m.by=U().name;m.role=U().role;m.t=nowIso();}
     if(!errs.length){var r=assessM(k,m);if(!r.ok)errs=r.errors;}
-    if(!errs.length&&act(k).some(function(x){return x.date===date;}))errs.push('Une mesure existe déjà à cette date : '+(isPro()?'annulez-la d\'abord':'supprimez-la d\'abord')+' (rubrique Historique).');
+    if(!errs.length&&act(k).some(function(x){return x.date===date&&x!==cur.edit;}))errs.push('Une mesure existe déjà à cette date : '+(isPro()?'annulez-la d\'abord':'supprimez-la d\'abord')+' (rubrique Historique).');
   }
   if(errs.length){$('mErr').textContent=errs.join(' ');show('mErr',true);return;}
+  if(cur.edit){
+    if(isPro()){cur.edit.void={by:U().name,role:U().role,t:nowIso()};}
+    else{var ix=k.measures.indexOf(cur.edit);if(ix>=0){m.id=cur.edit.id;k.measures.splice(ix,1);}}
+    cur.edit=null;
+  }
   k.measures.push(m);if(!cur.tmp)commit();
   syncEvents(k,m);if(!cur.tmp)commit();
   cur.tab='res';cur.mIdx=sorted(k).indexOf(m);renderChild();go('child');

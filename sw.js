@@ -1,4 +1,4 @@
-const V='suivi-nutritionnel-v0.7';
+const V='suivi-nutritionnel-v0.7.1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 const isCfg=u=>/\/config\.js(\?|$)/.test(u);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES).then(()=>c.add('./config.js').catch(()=>{}))).then(()=>self.skipWaiting()));});

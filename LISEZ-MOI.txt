@@ -1,0 +1,64 @@
+SUIVI NUTRITIONNEL · prototype v0.7.1 (30 décembre 2026)
+
+Comment l'ouvrir
+- Mettre les fichiers du dossier racine (index.html, sw.js, manifest.webmanifest, icon.svg, config.js) sur un site web en HTTPS (ex. GitHub Pages), puis « Ajouter à l'écran d'accueil » : l'outil marche ensuite sans réseau.
+- config.js est le seul fichier à modifier. Tant que « url » y est vide : aucune donnée n'est envoyée et aucun écran de consentement n'apparaît (mode « essai local »).
+
+Ce qui change depuis la v0.6
+- Envoi anonyme VOLONTAIRE vers un Google Sheet (dossier google_sheet/, voir GUIDE_GOOGLE_SHEET.txt). Désactivé tant que config.js est vide.
+- Écran de consentement (accepter / non merci), proposé une seule fois ; modifiable à tout moment dans « Sauvegarde et partage ».
+- Ce qui part : sexe, âge en mois, date, mesures saisies, résultat et niveau calculés, numéro aléatoire de la personne (suivi dans le temps) et de l'appareil ; profil professionnel : nom du centre, fonction, état des événements de suivi.
+- Ce qui ne part jamais : prénoms, noms, codes patients, dates de naissance, notes libres, nom du soignant, évaluations rapides non enregistrées.
+- Envoi automatique après chaque enregistrement, repris tout seul après une coupure ; une mesure supprimée ou annulée est supprimée/mise à jour à distance.
+- Retrait du consentement : arrête l'envoi ET supprime les données déjà envoyées depuis l'appareil.
+- Suivi des cas dans le temps : même numéro aléatoire pour une même personne ; le classeur calcule le niveau initial/actuel, l'évolution (rétabli, amélioré, stable, aggravé), la durée de suivi et la variation de poids.
+- Limite connue : si une personne est suivie sur deux appareils (ex. changement de téléphone par import), la ligne reste attachée au premier appareil ; les nouvelles mesures sont reçues.
+- Texte de consentement provisoire, à faire valider par le comité d'éthique avant toute collecte réelle.
+
+Ce qui changeait en v0.6
+- Le profil se choisit une seule fois, à la création de l'accès (écran « Créer mon accès »). Il n'y a plus de bouton pour passer d'un profil à l'autre. Pour changer de profil : « Sauvegarde et partage » > « Réinitialiser l'outil » (efface toutes les données de l'appareil).
+- Profil Professionnel : nom et fonction obligatoires à la création. Annuler avant d'avoir créé l'accès ramène à l'écran de choix.
+- Suivi de la grossesse (les deux profils) : case « Enceinte » dans la nouvelle mesure, avec terme (semaines d'aménorrhée), poids avant la grossesse et tour de bras facultatif. Le terme et le poids d'avant sont repris de la mesure précédente. Courbe de grossesse ; ligne « Femmes enceintes » dans la synthèse du centre.
+- Anciennes mesures « enceinte » sans terme : résultat « À vérifier », sans erreur.
+- Données d'une version antérieure : conservées. Si les deux espaces (famille et professionnel) contenaient des données, seul l'espace du profil actif reste accessible ; l'autre reste stocké mais n'est plus atteignable sans réinitialisation (sauvegarder avant).
+
+Ce qui existait en v0.5
+- Plus aucun délai de revoir : réglage supprimé, plus de « prochaine mesure », plus de liste « à revoir ». L'accueil professionnel liste les événements à traiter et les mesures à vérifier ; chaque fiche indique « dernière mesure il y a N jours ».
+- Malnutrition par excès à tous les âges : surpoids et obésité (IMC OMS) chez l'adulte ; obésité (IMC ≥ 30) à partir de 70 ans ; prise de poids rapide ; trajectoire ascendante de l'enfant.
+- Alertes : seules les alertes significatives sont affichées. Le bouton « Tout voir » affiche le reste ; le choix est mémorisé sur l'appareil.
+- Les poids d'il y a ~1 mois (21 à 45 jours) et ~6 mois (150 à 214 jours) sont repris automatiquement de l'historique s'ils ne sont pas saisis.
+
+ : Famille et Professionnel (leurs données ne se mélangent jamais). Voir la v0.4 pour le détail (mesures signées, événements de suivi, synthèse anonyme, échange de fiches).
+
+Deux règles HAS pour la dénutrition
+- Moins de 70 ans (HAS 2019) : critère phénotypique ET critère étiologique. Appliquée ici dès 19 ans (avant : références OMS).
+- 70 ans et plus (HAS / FFN 2021) : mêmes principes, seuils différents (IMC < 22, sévère < 20).
+- Enfants 0-19 ans : OMS 2006 et 2007 (z-scores), périmètre brachial 115/125 mm.
+
+Points PROPOSÉS, non officiels (à valider avec le programme national)
+- Échelle de suivi 0 à 3 (normal, à surveiller, à explorer, prioritaire).
+- Prise de poids rapide : ≥ 5 % en 1 mois ou ≥ 10 % en 6 mois (symétrique des seuils HAS de perte) → niveau 2. Aucun seuil officiel n'existe dans les textes HAS consultés.
+- Obésité à 70 ans et plus : classe 1 = niveau 1, classes 2 et 3 = niveau 2. Le simple surpoids (25-29,9) n'est pas signalé à cet âge (la HAS ne fixe pas de seuil).
+- Trajectoire de l'enfant : variation de z ≥ 1 entre deux mesures (≤ 12 mois), franchissant une ligne de z-score et atteignant z ≥ +1 ou ≤ −1 ; niveau 2 si variation ≥ 2. S'inspire de l'OMS (croisement de lignes de z-score) et de la HAS (changement rapide de couloir).
+- Grossesse (grossesse unique) : fourchette de prise de poids dérivée de l'IOM 2009 selon l'IMC d'avant la grossesse (gain total à terme : maigre 12,5-18 kg, normal 11,5-16, surpoids 7-11,5, obèse 5-9 ; 0,5 à 2 kg au 1er trimestre, puis vitesses hebdomadaires du 2e et 3e trimestre). La fourchette à un terme donné est calculée par l'outil à partir de ces valeurs. En dessous ou au-dessus : niveau 1.
+- Tour de bras de la femme enceinte < 230 mm : niveau 2 (seuil prudent de risque de petit poids de naissance ; le seuil du protocole national, souvent 210 à 230 mm selon les pays, est à confirmer).
+- Prise de poids brutale en grossesse : ≥ 1 kg par semaine entre deux mesures espacées de 5 à 14 jours, à partir de 20 SA → niveau 2 (seuil proposé, non officiel).
+- IMC d'avant grossesse < 18,5 ou ≥ 30 : niveau 1.
+- Trajectoire de croissance de l'enfant : à valider par un comité d'experts avec les données des utilisateurs-testeurs.
+- Aucune durée de suivi n'est proposée : à définir avec le protocole national.
+
+À confirmer sur le PDF imprimé : signes d'inégalité HAS adulte (IMC ≤ 17 ; albuminémie ≤ 30 g/L), lus dans un texte extrait.
+
+Limites
+- Prototype non validé cliniquement ; ne remplace pas une consultation.
+- Grossesse : grossesse unique seulement ; jumeaux, adolescentes enceintes et seuils spécifiques non traités. Seuils OMS non ajustés selon l'origine.
+- Limite HAS : la règle « moins de 70 ans » est appliquée dès 19 ans ; la fiche HAS place la limite enfant/adulte à 18 ans (cas du 18e anniversaire).
+- Sans envoi activé, les données restent sur l'appareil : pas de synchronisation, pas de compte, pas de chiffrement. Avec envoi activé, seule la copie anonyme part. Utiliser un code et un prénom ou des initiales ; verrouiller l'appareil.
+- Indépendant de GeriaFlow : aucun code ni donnée partagés.
+
+
+NOUVEAUTÉ v0.7.1 — formulaire de mesure adapté au choix de l'utilisateur
+- Adulte ou personne âgée : par défaut, seuls la date, le poids et la taille sont demandés (la taille est reprise de la mesure précédente).
+- La question « Pourquoi cette mesure ? » propose « Suivre mon poids et mon IMC » ou « Je m'inquiète d'une perte de poids, d'un manque d'appétit ou d'une maladie ». Seul le second choix affiche les poids antérieurs, l'alimentation, la maladie, la sarcopénie, l'albumine, le mollet, la préhension et le lever de chaise.
+- Si le résultat évoque une perte de poids sans cause indiquée, un bouton « Préciser la cause » rouvre la mesure pour la compléter.
+- Profil Famille : libellés sans jargon ; références et limites repliées en bas de page.
