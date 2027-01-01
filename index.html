@@ -1429,7 +1429,7 @@ Engine.setTables({"WFL":{"M":{"h0":45,"step":0.5,"L":-0.3521,"M":[2.441,2.5244,2
 'use strict';
 var E=Engine,MSG=Messages,CM=Common;
 var $=function(id){return document.getElementById(id);};
-var VERSION='v0.9 · 30 déc. 2026';
+var VERSION='v0.10 · 1 janv. 2027';
 $('ver').textContent='Version '+VERSION;
 
 /* ---------- utilitaires ---------- */
@@ -2555,7 +2555,7 @@ $('obPro').onclick=function(){data.profile='pro';commit();renderHeader();openSet
 
 /* ---------- envoi anonyme volontaire (v0.7) ---------- */
 var CFG=(window.SUIVI_CONFIG&&typeof window.SUIVI_CONFIG==='object')?window.SUIVI_CONFIG:{};
-var SYNC_VER='v0.7',syncBusy=false,syncTimer=null,syncInfo='';
+var SYNC_VER='v0.10',syncBusy=false,syncTimer=null,syncInfo='';
 function syncAvail(){return !!(CFG.url&&/^https:\/\//.test(String(CFG.url)));}
 function syncEnv(){return {did:data.sync.did,ver:SYNC_VER,profile:data.profile,site:data.profile==='pro'?(data.pro.center||''):''};}
 function syncFetch(u,i){return window.fetch(u,i);}
@@ -2563,8 +2563,25 @@ function syncPending(){
   if(!syncAvail()||!data.sync.on)return 0;
   var p=Sync.plan(Sync.snapshot(list(),assessM,syncEnv()),data.sync.sent||{});return p.ups.length+p.dels.length;
 }
-function syncKick(){
+var SYNC_EVERY_MS=7*24*3600*1000;
+/* envoi automatique : une fois par semaine (premier envoi dès l'accord), à l'ouverture de l'outil ou au retour du réseau */
+function syncDue(now){
+  if(!syncAvail()||!data.sync.on)return false;
+  var l=data.sync.last?Date.parse(data.sync.last):NaN;
+  if(isNaN(l))return true;
+  return (now==null?Date.now():now)-l>=SYNC_EVERY_MS;
+}
+function syncHasDels(){
+  try{return Sync.plan(Sync.snapshot(list(),assessM,syncEnv()),data.sync.sent||{}).dels.length>0;}catch(e){return false;}
+}
+function syncNextTxt(){
+  var l=data.sync.last?Date.parse(data.sync.last):NaN;
+  if(isNaN(l))return 'dès que possible';
+  var n=l+SYNC_EVERY_MS;return n<=Date.now()?'à la prochaine ouverture de l\'outil avec du réseau':'à partir du '+fmtT(new Date(n).toISOString());
+}
+function syncKick(force){
   if(!syncAvail()||!(data.sync.on||data.sync.wd))return;
+  if(!force&&!data.sync.wd&&!syncDue()&&!syncHasDels())return;   // les suppressions demandées par la personne partent sans attendre
   clearTimeout(syncTimer);syncTimer=setTimeout(function(){syncRun(false);},1500);
 }
 function syncRun(manual){
@@ -2580,6 +2597,7 @@ function syncRun(manual){
   },function(){syncBusy=false;syncInfo='Envoi impossible pour le moment. Il sera retenté.';renderSyncBox();return null;});
 }
 window.addEventListener('online',function(){syncKick();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')syncKick();});
 
 function setConsent(yes){
   var s=data.sync;s.asked=true;
@@ -2594,6 +2612,7 @@ function renderConsent(){
    '<p><b>Ce qui serait envoyé</b> : sexe, âge en mois, date, poids, taille, périmètre brachial et autres mesures saisies, résultat et niveau de suivi calculés. Un numéro aléatoire par personne permet de suivre l\'évolution dans le temps sans savoir qui elle est.'+(pro?' Pour le profil professionnel : le nom du centre, la fonction du soignant et l\'état des événements de suivi.':'')+'</p>'+
    '<p><b>Ce qui n\'est jamais envoyé</b> : prénoms, noms, codes patients, dates de naissance, notes libres'+(pro?', nom du soignant':'')+'. Les évaluations rapides non enregistrées ne sont pas envoyées.</p>'+
    '<p>'+(pro?'En acceptant, je confirme avoir informé mes patients (ou leurs parents) que leurs mesures, sans leur identité, serviront à améliorer l\'outil et à la recherche.':'En acceptant, je confirme être la personne concernée, ou le parent ou responsable des enfants que je suis avec cet outil.')+'</p>'+
+   '<p><b>Quand</b> : l\'envoi est automatique, une fois par semaine (le premier dès votre première mesure enregistrée), quand l\'outil est ouvert et qu\'il y a du réseau. Vous n\'avez rien à faire.</p>'+
    '<p>Votre choix est libre : refuser ne change rien à l\'utilisation de l\'outil. Vous pouvez retirer votre accord à tout moment dans « Sauvegarde et partage » : les données déjà envoyées depuis cet appareil sont alors supprimées.</p>'+
    (CFG.contact?'<p class="sub">Contact : '+esc(CFG.contact)+'</p>':'')+
    '<p class="sub">Texte provisoire pour la phase de test, à valider par le comité d\'éthique.</p>';
@@ -2603,7 +2622,7 @@ function askConsent(){
   if(!syncAvail()||data.sync.asked)return false;
   renderConsent();go('consent');return true;
 }
-function afterConsent(){go('home');renderHome();syncKick();}
+function afterConsent(){go('home');renderHome();syncKick(true);}
 $('cnYes').onclick=function(){setConsent(true);afterConsent();};
 $('cnNo').onclick=function(){setConsent(false);afterConsent();};
 
@@ -2616,7 +2635,8 @@ function renderSyncBox(){
   if(s.wd)lines.push('Retrait demandé : suppression des données envoyées en attente de connexion.');
   else if(s.on)lines.push('Envoi anonyme <b>accepté</b> le '+esc(fmtT(s.at))+'.');
   else lines.push('Envoi anonyme <b>non accepté</b> : rien n\'est envoyé.');
-  if(s.on){lines.push('En attente d\'envoi : '+pend+(s.last?' · dernier envoi : '+esc(fmtT(s.last)):' · aucun envoi pour l\'instant'));}
+  if(s.on){lines.push('En attente d\'envoi : '+pend+(s.last?' · dernier envoi : '+esc(fmtT(s.last)):' · aucun envoi pour l\'instant'));
+    lines.push('Envoi <b>automatique une fois par semaine</b> : prochain envoi '+esc(syncNextTxt())+'.');}
   lines.push('Code de cet appareil : <b>'+esc(s.did)+'</b> <span class="sub">(à communiquer pour toute demande de suppression)</span>');
   $('syncState').innerHTML=lines.map(function(x){return '<div>'+x+'</div>';}).join('');
   $('syncMsg').textContent=syncInfo||'';
